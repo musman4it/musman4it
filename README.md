@@ -1,42 +1,67 @@
-# Slaam o Alaikum ,  I'm Muhammad Usman (musman4it)
+# Assalam-o-Alaikum, I'm Muhammad Usman 👋
 
-### 💼 About Me
-- 🎓 I’m currently learning **AI** as a **Certified Agentic and Robotic AI Engineer** from **UMT**.
-- 💻 I’m passionate about **AI, Machine Learning, Automation**, and **Streamlit App Development**.
-- 🌍 I love building **real-world projects** that solve everyday problems.
+### AI Apps & MCP Server Builder
 
-### 👀 I’m Interested In:
-- 🤖 Artificial Intelligence & Machine Learning
-- 📊 Data Science & Visualization
-- 🕹️ Robotics & Agentic AI
-- 🌐 Web Apps using **Streamlit** and **Python**
-- 💼 Job Search Platforms, Tools, and Automation
+I build **remote MCP servers** that let AI apps like **Claude** and **ChatGPT** use real tools — and I share everything I learn in public.
 
-### 🌱 I’m Currently Learning:
-- ✅ Agentic AI (LangChain, Autonomous Agents)
-- ✅ Robotics AI
-- ✅ Prompt Engineering
-- ✅ Streamlit App Development
-- ✅ Git & GitHub Collaboration
-
-### 💞️ I’m Looking to Collaborate On:
-- 🔹 AI/ML Projects
-- 🔹 Streamlit Apps
-- 🔹 Open Source Contributions
-- 🔹 Innovative Job Portal Tools
-
-### 📫 How to Reach Me:
-- 💬 **Email**: musman4it@gmail.com
-- 🌐 **Portfolio**: *Coming Soon*
-- 🔗 **LinkedIn**: [Your LinkedIn URL]
-
-### 😄 Fun Fact:
-- I believe **learning is a lifelong journey**, and I'm excited about how **AI will shape the future**! 🚀
-- I also love helping **beginners learn programming & AI**.
+- 🔭 **Currently building:** remote MCP servers on **Cloudflare Workers** with **TypeScript**, **MCP SDK v2**, **Zod** and **Streamable HTTP**
+- 🎓 **Learning:** Certified Agentic and Robotic AI Engineer (UMT) · **Panaversity** — *Build and Sell MCP Apps: CCDV-F Bootcamp Part I*
+- 🧰 **Also working with:** Python · Streamlit · LangChain · Git & GitHub
+- 🤝 **Happy to help** beginners learn programming, Git and AI — ask me anything!
+- 💬 **Reach me:** musman4it@gmail.com
 
 ---
 
-<!---
-musman4it/musman4it is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+## 🚀 Featured Project
+
+### Step 01 — Hello World Remote MCP Server
+
+A live remote MCP server deployed on **Cloudflare Workers** — no login, Streamable HTTP at `/mcp`, two tools:
+
+| Tool | Input | Output |
+|---|---|---|
+| `greet` | `name` | `Hello, <name>! Nice to meet you.` |
+| `get_time` | `timezone` *(optional)* | Current date & time — UTC or any IANA timezone (e.g. `Asia/Karachi`) |
+
+**🔗 Live MCP endpoint:**
+```text
+https://learn-mcp-step-01.musman4it.workers.dev/mcp
+```
+
+- ✅ Works in **Claude** and **ChatGPT** (custom connector / plugin)
+- ✅ **4 Vitest tests** passing, including **20 concurrent `greet` calls** (stateless per-request server)
+- ✅ Clean tool errors (`isError: true`) for unknown timezones instead of crashes
+
+| Resource | Link |
+|---|---|
+| Code at tag `step-01-done` | [step-01-hello-world](https://github.com/musman4it/learn-mcp/tree/step-01-done/step-01-hello-world) |
+| Step-by-step beginner guide | [guides/step-01-hello-world-mcp.md](guides/step-01-hello-world-mcp.md) |
+| My bootcamp fork | [musman4it/learn-mcp](https://github.com/musman4it/learn-mcp) |
+
+---
+
+## 📂 Other Projects
+
+- [jarvis-voice-assistant](https://github.com/musman4it/jarvis-voice-assistant)
+- [salary-tax-calculator](https://github.com/musman4it/salary-tax-calculator)
+- [bmicalculator](https://github.com/musman4it/bmicalculator)
+
+---
+
+## 🛠 Tech Stack
+
+`TypeScript` · `Node.js` · `Cloudflare Workers` · `MCP SDK v2` · `Streamable HTTP` · `Zod` · `Vitest` · `Git & GitHub` · `Python` · `Streamlit` · `LangChain`
+
+---
+
+## 📚 Learning in Public
+
+- **[Step 01 — Build your first remote MCP server](guides/step-01-hello-world-mcp.md)** — complete beginner-friendly walkthrough: from forking the bootcamp repo to deploying on Cloudflare Workers, testing in Claude & ChatGPT, and submitting.
+- More step-by-step guides coming as I progress through the MCP bootcamp.
+
+---
+
+### 😄 Fun Fact
+
+- I believe **learning is a lifelong journey** — and the best way to learn is to build real things and share them with others. 🚀
+- I love helping **beginners** learn programming & AI.
