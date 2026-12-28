@@ -54,6 +54,25 @@ https://learn-mcp-step-01.musman4it.workers.dev/mcp
 
 ---
 
+## 🎁 Free Resources
+
+### Career Guide 2027 — Powerful Combinations for the AI Era
+
+A free guide by **Panaversity** (December 2026, *“Free to share”*): how to combine **AI + your field + experience**, choose between Level 1 (use AI, no coding) and Level 2 (build AI Workers), and finish one real piece of work in 90 days.
+
+| Resource | Link |
+|---|---|
+| 🌐 Landing page (download + share) | [career-guide-2027.musman4it.workers.dev](https://career-guide-2027.musman4it.workers.dev) |
+| 📄 Guide page on GitHub (summary + 90-day plan) | [guides/career-guide-2027.md](guides/career-guide-2027.md) |
+| 🇵🇰 Roman Urdu summary (my own words) | [guides/career-guide-2027-urdu.md](guides/career-guide-2027-urdu.md) |
+| ⬇️ PDF (25 pages, unmodified copy) | [career-guide-2027.pdf](guides/assets/career-guide-2027.pdf) |
+| ⬇️ Urdu Summary PDF | [career-guide-2027-urdu-summary.pdf](guides/assets/career-guide-2027-urdu-summary.pdf) |
+| 🌐 Official Panaversity page | [agentfactory.panaversity.org/career-guide](https://agentfactory.panaversity.org/career-guide) |
+
+> Credit: *Career Guide 2027: Powerful Combinations for the AI Era* © Panaversity — free to share. The PDF is an unmodified copy; the summary is my own words, not an official Panaversity document. Always free — no paywall.
+
+---
+
 ## 📚 Learning in Public
 
 - **[Step 01 — Build your first remote MCP server](guides/step-01-hello-world-mcp.md)** — complete beginner-friendly walkthrough: from forking the bootcamp repo to deploying on Cloudflare Workers, testing in Claude & ChatGPT, and submitting.
