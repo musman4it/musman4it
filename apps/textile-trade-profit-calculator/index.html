@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textile Trade Services — Profit &amp; GST Calculator</title>
+<meta name="description" content="A free single-task profit and GST calculator for Textile Trade Services. Enter cost, selling price, quantity and discount to see profit per kg, margin, GST payable and the final invoice — item by item.">
+<meta name="author" content="Muhammad Usman">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Textile Trade Services — Profit &amp; GST Calculator">
+<meta property="og:description" content="Know your real profit — before GST. Enter cost, selling price, quantity and discount; see profit, margin, GST payable and the invoice total.">
+<meta name="theme-color" content="#0e2536">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2536'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23e8a33d'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline">
+      <div class="brand">
+        <div class="mono" aria-hidden="true">TTS</div>
+        <div>
+          <span class="brand-name">Textile Trade Services</span>
+          <span class="brand-sub">Profit &amp; GST Calculator</span>
+        </div>
+      </div>
+      <span class="pill">Complimentary shop tool · Free</span>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">Chemical &amp; textile trade supplies</p>
+      <h1>Know your <em>real profit</em> — before GST.</h1>
+      <p class="lede">Enter cost, selling price, quantity and discount. See profit, margin, GST payable and the final invoice — item by item.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="print-only print-head">
+    <h1>Textile Trade Services — Profit &amp; GST Working</h1>
+    <p id="print-meta"></p>
+  </div>
+
+  <!-- SETTINGS + ACTIONS -->
+  <section class="wrap controls-card no-print" aria-label="Settings and actions">
+    <div class="gst-group">
+      <label class="gst-label" for="gst-input">GST rate</label>
+      <div class="gst-field">
+        <input id="gst-input" type="number" inputmode="decimal" min="0" max="100" step="any" value="18" aria-describedby="gst-hint">
+        <span class="pct" aria-hidden="true">%</span>
+      </div>
+      <span class="gst-hint" id="gst-hint">Default 18%. Change it if your invoice rate is different.</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-add" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="btn-txt">Add item</span>
+      </button>
+      <button class="btn btn-outline" id="btn-copy" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <span class="btn-txt">Copy summary</span>
+      </button>
+      <button class="btn btn-outline" id="btn-csv" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span class="btn-txt">Download CSV</span>
+      </button>
+      <button class="btn btn-outline" id="btn-print" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="9" rx="2"/><path d="M7 14h10v6H7z"/></svg>
+        <span class="btn-txt">Print / Save PDF</span>
+      </button>
+      <button class="btn btn-ghost" id="btn-sample" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <span class="btn-txt">Reset to sample</span>
+      </button>
+    </div>
+
+    <p class="trust-line">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <span>Everything runs in your browser — entries are saved on this device only. Nothing is uploaded.</span>
+    </p>
+  </section>
+
+  <!-- SUMMARY CARDS -->
+  <section class="wrap summary" aria-label="Totals">
+    <article class="sum-card sum-profit" id="card-profit">
+      <p class="sum-label"><span id="sum-profit-label">Total Profit</span><span class="sum-tag">ex-GST</span></p>
+      <p class="sum-value" id="sum-profit">Rs 0.00</p>
+      <p class="sum-sub" id="sum-profit-sub">Overall margin 0.00% · Markup 0.00%</p>
+    </article>
+    <article class="sum-card">
+      <p class="sum-label">Net Sales<span class="sum-tag">ex-GST</span></p>
+      <p class="sum-value" id="sum-net-sale">Rs 0.00</p>
+      <p class="sum-sub" id="sum-net-sub">Gross 0 − discount 0</p>
+    </article>
+    <article class="sum-card" id="card-gst">
+      <p class="sum-label">GST Payable<span class="sum-tag">net</span></p>
+      <p class="sum-value" id="sum-gst">Rs 0.00</p>
+      <p class="sum-sub" id="sum-gst-sub">Output GST − input GST</p>
+    </article>
+    <article class="sum-card">
+      <p class="sum-label">Invoice Total<span class="sum-tag">incl. GST</span></p>
+      <p class="sum-value" id="sum-invoice">Rs 0.00</p>
+      <p class="sum-sub" id="sum-invoice-sub">Customer pays this</p>
+    </article>
+  </section>
+
+  <!-- ITEMS TABLE -->
+  <section class="wrap panel items-panel" id="calculator" aria-labelledby="items-title">
+    <div class="panel-head">
+      <div>
+        <h2 id="items-title">Items &amp; working</h2>
+        <p>All prices are in Rs per kg and exclude GST (“plus GST”). Discount is applied to the selling price before GST.</p>
+      </div>
+      <span class="legend">Live calculation</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="items-table" id="items-table">
+        <thead>
+          <tr>
+            <th class="th-item" scope="col">Item</th>
+            <th scope="col">Cost Rs/kg <span class="th-x">(+GST)</span></th>
+            <th scope="col">Sell Rs/kg <span class="th-x">(+GST)</span></th>
+            <th scope="col">Qty <span class="th-x">(kg)</span></th>
+            <th scope="col">Discount <span class="th-x">(%)</span></th>
+            <th scope="col">Net sell <span class="th-x">per kg</span></th>
+            <th scope="col">Profit <span class="th-x">per kg</span></th>
+            <th scope="col">Total profit <span class="th-x">ex-GST</span></th>
+            <th scope="col">Margin</th>
+            <th scope="col">Invoice total <span class="th-x">incl. GST</span></th>
+            <th scope="col"><span class="sr-only">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody id="items-body"></tbody>
+        <tfoot id="items-foot">
+          <tr>
+            <td class="foot-label" id="foot-label">Totals</td>
+            <td></td>
+            <td></td>
+            <td id="foot-qty">0</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="foot-profit" id="foot-profit">Rs 0.00</td>
+            <td class="foot-profit" id="foot-margin">0.00%</td>
+            <td id="foot-invoice">Rs 0.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <p class="table-note"><span class="dot-red" aria-hidden="true"></span> Red means a loss. Edit any field and every total updates instantly.</p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="wrap panel how" aria-labelledby="how-title">
+    <p class="kicker">No hidden formulas</p>
+    <h2 id="how-title">How the numbers are worked out</h2>
+    <div class="how-grid">
+      <ul class="formula-list">
+        <li>
+          <strong>Net selling price / kg</strong>
+          <span class="fx">Selling price × (1 − Discount % ÷ 100)</span>
+        </li>
+        <li>
+          <strong>Profit / kg</strong>
+          <span class="fx">Net selling price − Cost per kg</span>
+        </li>
+        <li>
+          <strong>Total profit (ex-GST)</strong>
+          <span class="fx">Profit per kg × Quantity = Net sales − Total cost</span>
+        </li>
+        <li>
+          <strong>Margin %</strong>
+          <span class="fx">Total profit ÷ Net sales × 100</span>
+          <span class="fx-note">Margin is on the selling price. Markup % (on cost) is shown under Total Profit.</span>
+        </li>
+        <li>
+          <strong>GST on sales / Input GST</strong>
+          <span class="fx">Net sales × GST % &nbsp; / &nbsp; Total cost × GST %</span>
+        </li>
+        <li>
+          <strong>GST payable</strong>
+          <span class="fx">GST on sales − Input GST</span>
+          <span class="fx-note">If negative, it is an input-tax credit to carry forward.</span>
+        </li>
+        <li>
+          <strong>Invoice total</strong>
+          <span class="fx">Net sales + GST on sales</span>
+        </li>
+      </ul>
+
+      <div class="how-side">
+        <div class="callout">
+          <h3>GST is not your profit.</h3>
+          <p>The customer pays the invoice total, but the GST part belongs to the government after adjusting input GST. What stays with the shop is the <strong>total profit (ex-GST)</strong>. In short: <em>invoice total − purchases incl. GST = profit + GST payable.</em></p>
+        </div>
+        <div class="assumptions">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Prices are entered excluding GST — exactly as “Rs 95 plus GST”.</li>
+            <li>Discount is a trade discount on the selling price, applied before GST.</li>
+            <li>Assumes input GST can be fully adjusted against output GST in the same period. Confirm rates and rules with your tax consultant.</li>
+            <li>This is a calculator, not tax advice. Nothing is uploaded or shared.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Textile Trade Services</strong> · Profit &amp; GST Calculator — complimentary single-task tool.</p>
+    <p class="foot-meta">Built by <a href="mailto:musman4it@gmail.com">Muhammad Usman</a> · Free forever · No login · Data stays in your browser</p>
+  </div>
+</footer>
+
+<span id="status" class="sr-only" role="status" aria-live="polite"></span>
+
+<script src="calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'tts-profit-gst-calculator-v1';
+  var SAMPLE_GST = 18;
+  var SAMPLE_ITEMS = [
+    { name: 'Urea Babar Sher', cost: 95, sell: 100, qty: 1000, discount: 2 },
+    { name: 'Soda Ash', cost: 100, sell: 107, qty: 1000, discount: 2 },
+    { name: 'Soda BC', cost: 102, sell: 110, qty: 1000, discount: 2 }
+  ];
+
+  var state = { gstPct: SAMPLE_GST, items: [] };
+  var nextId = 1;
+
+  function $(id) { return document.getElementById(id); }
+
+  var gstInput = $('gst-input');
+  var tbody = $('items-body');
+  var table = $('items-table');
+  var statusEl = $('status');
+
+  /* ---------- data helpers ---------- */
+
+  function makeItem(src) {
+    src = src || {};
+    return {
+      id: nextId++,
+      name: src.name == null ? '' : String(src.name),
+      cost: src.cost == null ? '' : String(src.cost),
+      sell: src.sell == null ? '' : String(src.sell),
+      qty: src.qty == null ? '' : String(src.qty),
+      discount: src.discount == null ? '' : String(src.discount)
+    };
+  }
+
+  function sampleItems() {
+    return SAMPLE_ITEMS.map(makeItem);
+  }
+
+  function findItem(tr) {
+    if (!tr) return null;
+    var id = Number(tr.getAttribute('data-id'));
+    for (var i = 0; i < state.items.length; i++) {
+      if (state.items[i].id === id) return state.items[i];
+    }
+    return null;
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function setText(id, text) {
+    var el = $(id);
+    if (el) el.textContent = text;
+  }
+
+  function announce(msg) {
+    if (!statusEl) return;
+    statusEl.textContent = '';
+    window.setTimeout(function () { statusEl.textContent = msg; }, 30);
+  }
+
+  /* ---------- persistence (this device only) ---------- */
+
+  function save() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        gstPct: state.gstPct,
+        items: state.items.map(function (it) {
+          return { name: it.name, cost: it.cost, sell: it.sell, qty: it.qty, discount: it.discount };
+        })
+      }));
+    } catch (e) {
+      /* storage can be blocked (private mode) — the calculator still works */
+    }
+  }
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && Array.isArray(saved.items)) {
+          state.gstPct = (saved.gstPct === undefined || saved.gstPct === null) ? SAMPLE_GST : saved.gstPct;
+          state.items = saved.items.map(makeItem);
+          return;
+        }
+      }
+    } catch (e) { /* ignore corrupt or blocked storage */ }
+    state.gstPct = SAMPLE_GST;
+    state.items = sampleItems();
+  }
+
+  function isSampleState() {
+    if (Calc.num(state.gstPct) !== SAMPLE_GST || state.items.length !== SAMPLE_ITEMS.length) return false;
+    return state.items.every(function (it, i) {
+      var s = SAMPLE_ITEMS[i];
+      return it.name === s.name &&
+        Calc.num(it.cost) === s.cost &&
+        Calc.num(it.sell) === s.sell &&
+        Calc.num(it.qty) === s.qty &&
+        Calc.num(it.discount) === s.discount;
+    });
+  }
+
+  /* ---------- rendering ---------- */
+
+  function renderTable() {
+    if (!state.items.length) {
+      tbody.innerHTML = '<tr class="empty-tr"><td class="empty" colspan="11">No items yet — click <strong>+ Add item</strong> or <strong>Reset to sample</strong>.</td></tr>';
+      table.classList.add('is-empty');
+      return;
+    }
+    table.classList.remove('is-empty');
+    tbody.innerHTML = state.items.map(function (it) {
+      return '<tr data-id="' + it.id + '">' +
+        '<td class="cell-name" data-label="Item name">' +
+          '<input class="in-name" type="text" data-field="name" value="' + esc(it.name) + '" placeholder="Item name" aria-label="Item name" autocomplete="off" spellcheck="false">' +
+        '</td>' +
+        '<td data-label="Cost Rs/kg (+GST)">' +
+          '<div class="in-wrap"><span class="cur" aria-hidden="true">Rs</span><input class="in-num" type="number" inputmode="decimal" min="0" step="any" data-field="cost" value="' + esc(it.cost) + '" placeholder="0" aria-label="Cost per kg, excluding GST"></div>' +
+        '</td>' +
+        '<td data-label="Sell Rs/kg (+GST)">' +
+          '<div class="in-wrap"><span class="cur" aria-hidden="true">Rs</span><input class="in-num" type="number" inputmode="decimal" min="0" step="any" data-field="sell" value="' + esc(it.sell) + '" placeholder="0" aria-label="Selling price per kg, excluding GST"></div>' +
+        '</td>' +
+        '<td data-label="Qty (kg)">' +
+          '<input class="in-num in-qty" type="number" inputmode="decimal" min="0" step="any" data-field="qty" value="' + esc(it.qty) + '" placeholder="0" aria-label="Quantity in kg">' +
+        '</td>' +
+        '<td data-label="Discount %">' +
+          '<input class="in-num in-disc" type="number" inputmode="decimal" min="0" max="100" step="any" data-field="discount" value="' + esc(it.discount) + '" placeholder="0" aria-label="Discount percent on selling price">' +
+        '</td>' +
+        '<td class="out" data-label="Net sell / kg"><span data-out="netSellPerUnit">Rs 0.00</span></td>' +
+        '<td class="out out-profit" data-label="Profit / kg"><span data-out="profitPerUnit">Rs 0.00</span></td>' +
+        '<td class="out out-profit" data-label="Total profit"><span data-out="totalProfit">Rs 0.00</span></td>' +
+        '<td class="out out-profit" data-label="Margin"><span data-out="marginPct">0.00%</span></td>' +
+        '<td class="out out-invoice span-2" data-label="Invoice total (+GST)"><span data-out="invoiceTotal">Rs 0.00</span></td>' +
+        '<td class="cell-del"><button class="del" type="button" aria-label="Remove item" title="Remove item">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+        '</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function setOut(tr, key, text, isNegative) {
+    var el = tr.querySelector('[data-out="' + key + '"]');
+    if (!el) return;
+    el.textContent = text;
+    if (isNegative !== undefined) {
+      var td = el.closest('td');
+      if (td) td.classList.toggle('neg', !!isNegative);
+    }
+  }
+
+  function recalc() {
+    var result = Calc.calcAll(state.items, state.gstPct);
+
+    state.items.forEach(function (item, i) {
+      var tr = tbody.querySelector('tr[data-id="' + item.id + '"]');
+      if (!tr) return;
+      var r = result.rows[i];
+      setOut(tr, 'netSellPerUnit', Calc.formatMoney(r.netSellPerUnit));
+      setOut(tr, 'profitPerUnit', Calc.formatMoney(r.profitPerUnit), r.profitPerUnit < -0.004);
+      setOut(tr, 'totalProfit', Calc.formatMoney(r.totalProfit), r.totalProfit < -0.004);
+      setOut(tr, 'marginPct', Calc.formatPct(r.marginPct), r.marginPct < -0.004);
+      setOut(tr, 'invoiceTotal', Calc.formatMoney(r.invoiceTotal));
+    });
+
+    updateSummary(result.totals);
+    updateFoot(result.totals);
+    updatePrintMeta();
+  }
+
+  function updateSummary(t) {
+    var isLoss = t.totalProfit < -0.004;
+    var profitCard = $('card-profit');
+    if (profitCard) profitCard.classList.toggle('loss', isLoss);
+    setText('sum-profit-label', isLoss ? 'Total Loss' : 'Total Profit');
+    setText('sum-profit', Calc.formatMoney(t.totalProfit));
+    setText('sum-profit-sub', 'Overall margin ' + Calc.formatPct(t.marginPct) + ' · Markup ' + Calc.formatPct(t.markupPct));
+
+    setText('sum-net-sale', Calc.formatMoney(t.netSale));
+    setText('sum-net-sub', 'Gross ' + Calc.formatMoney(t.grossSale) + ' − discount ' + Calc.formatMoney(t.discountAmount));
+
+    setText('sum-gst', Calc.formatMoney(t.gstPayable));
+    var gstCard = $('card-gst');
+    var isCredit = t.gstPayable < -0.004;
+    if (gstCard) gstCard.classList.toggle('is-credit', isCredit);
+    if (isCredit) {
+      setText('sum-gst-sub', 'Input-tax credit of ' + Calc.formatMoney(Math.abs(t.gstPayable)) + ' (output ' + Calc.formatMoney(t.gstOnSale) + ' − input ' + Calc.formatMoney(t.gstOnPurchase) + ')');
+    } else {
+      setText('sum-gst-sub', 'Output GST ' + Calc.formatMoney(t.gstOnSale) + ' − input GST ' + Calc.formatMoney(t.gstOnPurchase));
+    }
+
+    setText('sum-invoice', Calc.formatMoney(t.invoiceTotal));
+    setText('sum-invoice-sub', 'Customer pays this · ' + Calc.formatRate(state.gstPct) + ' GST on net sales');
+  }
+
+  function updateFoot(t) {
+    var count = state.items.length;
+    setText('foot-label', count === 1 ? 'Total · 1 item' : 'Totals · ' + count + ' items');
+    setText('foot-qty', Calc.formatQty(t.qty));
+    setText('foot-profit', Calc.formatMoney(t.totalProfit));
+    setText('foot-margin', Calc.formatPct(t.marginPct));
+    setText('foot-invoice', Calc.formatMoney(t.invoiceTotal));
+    var neg = t.totalProfit < -0.004;
+    var fp = $('foot-profit');
+    var fm = $('foot-margin');
+    if (fp) fp.classList.toggle('neg', neg);
+    if (fm) fm.classList.toggle('neg', neg);
+  }
+
+  function updatePrintMeta() {
+    var meta = $('print-meta');
+    if (!meta) return;
+    var now = new Date();
+    var dateText = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    var timeText = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    var count = state.items.length;
+    meta.textContent = 'GST rate: ' + Calc.formatRate(state.gstPct) +
+      ' (all prices exclude GST) · Prepared: ' + dateText + ', ' + timeText +
+      ' · ' + count + (count === 1 ? ' item' : ' items') +
+      ' · Complimentary tool by Muhammad Usman';
+  }
+
+  /* ---------- item events ---------- */
+
+  tbody.addEventListener('input', function (event) {
+    var input = event.target.closest('input[data-field]');
+    if (!input) return;
+    var item = findItem(input.closest('tr[data-id]'));
+    if (!item) return;
+    var field = input.getAttribute('data-field');
+    item[field] = input.value;
+    if (field !== 'name') recalc();
+    save();
+  });
+
+  tbody.addEventListener('change', function (event) {
+    var input = event.target.closest('input[data-field]');
+    if (!input) return;
+    var field = input.getAttribute('data-field');
+    if (field === 'name') return;
+    var raw = input.value.trim();
+    if (raw === '') return;
+    var val = Calc.num(raw);
+    var clamped = field === 'discount' ? Calc.clamp(val, 0, 100) : Math.max(0, val);
+    if (clamped !== val) {
+      input.value = String(clamped);
+      var item = findItem(input.closest('tr[data-id]'));
+      if (item) {
+        item[field] = input.value;
+        recalc();
+        save();
+      }
+    }
+  });
+
+  tbody.addEventListener('click', function (event) {
+    var btn = event.target.closest('.del');
+    if (!btn) return;
+    var item = findItem(btn.closest('tr[data-id]'));
+    if (!item) return;
+    var label = item.name ? '“' + item.name + '”' : 'this item';
+    if (!window.confirm('Remove ' + label + '?')) return;
+    state.items = state.items.filter(function (it) { return it.id !== item.id; });
+    renderTable();
+    recalc();
+    save();
+    announce('Item removed.');
+  });
+
+  /* ---------- GST rate ---------- */
+
+  gstInput.addEventListener('input', function () {
+    state.gstPct = gstInput.value;
+    recalc();
+    save();
+  });
+
+  gstInput.addEventListener('change', function () {
+    var raw = gstInput.value.trim();
+    if (raw === '') {
+      state.gstPct = '';
+      recalc();
+      save();
+      return;
+    }
+    var val = Calc.num(raw);
+    var clamped = Calc.clamp(val, 0, 100);
+    if (clamped !== val) {
+      gstInput.value = String(clamped);
+      state.gstPct = String(clamped);
+      recalc();
+      save();
+    }
+  });
+
+  /* ---------- buttons ---------- */
+
+  $('btn-add').addEventListener('click', function () {
+    var item = makeItem({});
+    state.items.push(item);
+    renderTable();
+    recalc();
+    save();
+    var row = tbody.querySelector('tr[data-id="' + item.id + '"]');
+    if (row) {
+      if (row.scrollIntoView) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      var nameInput = row.querySelector('.in-name');
+      if (nameInput) {
+        try { nameInput.focus({ preventScroll: true }); } catch (e) { nameInput.focus(); }
+      }
+    }
+    announce('New item row added. Enter the item name, cost, selling price, quantity and discount.');
+  });
+
+  $('btn-sample').addEventListener('click', function () {
+    if (!isSampleState() && !window.confirm('Reset to the 3 sample items (Urea Babar Sher, Soda Ash, Soda BC) and GST 18%? Your current entries will be replaced.')) return;
+    state.gstPct = SAMPLE_GST;
+    gstInput.value = SAMPLE_GST;
+    state.items = sampleItems();
+    renderTable();
+    recalc();
+    save();
+    announce('Sample data restored: 3 items and 18% GST.');
+  });
+
+  $('btn-print').addEventListener('click', function () {
+    updatePrintMeta();
+    window.print();
+  });
+  window.addEventListener('beforeprint', updatePrintMeta);
+
+  function flashButton(btn, text) {
+    if (!btn) return;
+    var label = btn.querySelector('.btn-txt');
+    if (!label) return;
+    if (!btn.getAttribute('data-orig')) btn.setAttribute('data-orig', label.textContent);
+    label.textContent = text;
+    if (btn._flashTimer) window.clearTimeout(btn._flashTimer);
+    btn._flashTimer = window.setTimeout(function () {
+      label.textContent = btn.getAttribute('data-orig');
+    }, 1700);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) resolve(); else reject(new Error('copy failed'));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function summaryText() {
+    var result = Calc.calcAll(state.items, state.gstPct);
+    var t = result.totals;
+    var lines = [];
+    lines.push('TEXTILE TRADE SERVICES — Profit & GST working');
+    lines.push('GST rate: ' + Calc.formatRate(state.gstPct) + ' (prices exclude GST)');
+    lines.push('');
+
+    if (!state.items.length) {
+      lines.push('(no items)');
+    } else {
+      result.rows.forEach(function (r, i) {
+        var name = state.items[i].name || 'Item ' + (i + 1);
+        lines.push((i + 1) + '. ' + name);
+        lines.push('   Cost ' + Calc.formatMoney(r.cost) + '/kg · Sell ' + Calc.formatMoney(r.sell) + '/kg · Qty ' + Calc.formatQty(r.qty) + ' kg · Discount ' + Calc.formatRate(r.discountPct));
+        lines.push('   Net sell ' + Calc.formatMoney(r.netSellPerUnit) + '/kg · Profit ' + Calc.formatMoney(r.profitPerUnit) + '/kg · Total profit ' + Calc.formatMoney(r.totalProfit) + ' · Margin ' + Calc.formatPct(r.marginPct));
+      });
+    }
+
+    lines.push('');
+    lines.push('TOTAL PROFIT (ex-GST): ' + Calc.formatMoney(t.totalProfit) + '  (margin ' + Calc.formatPct(t.marginPct) + ' · markup ' + Calc.formatPct(t.markupPct) + ')');
+    lines.push('Net sales (ex-GST): ' + Calc.formatMoney(t.netSale));
+    lines.push('GST payable (net): ' + Calc.formatMoney(t.gstPayable));
+    lines.push('Invoice total (incl. GST): ' + Calc.formatMoney(t.invoiceTotal));
+    lines.push('');
+    lines.push('GST is not profit — it is collected on behalf of the government.');
+    return lines.join('\n');
+  }
+
+  $('btn-copy').addEventListener('click', function () {
+    var btn = this;
+    copyText(summaryText()).then(function () {
+      flashButton(btn, 'Copied!');
+      announce('Summary copied to clipboard.');
+    }).catch(function () {
+      flashButton(btn, 'Copy failed');
+      announce('Could not copy automatically. Use Download CSV instead.');
+    });
+  });
+
+  /* ---------- CSV ---------- */
+
+  function csvCell(value) {
+    if (value === null || value === undefined) return '';
+    if (typeof value === 'number') {
+      if (!Number.isFinite(value)) return '';
+      return String(Math.round(value * 1000000) / 1000000);
+    }
+    var s = String(value);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function downloadCsv() {
+    var result = Calc.calcAll(state.items, state.gstPct);
+    var t = result.totals;
+
+    var lines = [];
+    lines.push(['Item', 'Cost per kg (ex-GST)', 'Sell per kg (ex-GST)', 'Qty (kg)', 'Discount %', 'Net sell per kg', 'Profit per kg', 'Total cost (ex-GST)', 'Gross sale (ex-GST)', 'Discount amount', 'Net sale (ex-GST)', 'Total profit (ex-GST)', 'Margin %', 'Markup %', 'GST on sale', 'GST on purchase (input)', 'GST payable', 'Invoice total (incl. GST)']);
+
+    result.rows.forEach(function (r, i) {
+      lines.push([
+        state.items[i].name || ('Item ' + (i + 1)),
+        r.cost, r.sell, r.qty, r.discountPct, r.netSellPerUnit, r.profitPerUnit,
+        r.totalCost, r.grossSale, r.discountAmount, r.netSale, r.totalProfit,
+        r.marginPct, r.markupPct, r.gstOnSale, r.gstOnPurchase, r.gstPayable, r.invoiceTotal
+      ]);
+    });
+
+    lines.push([
+      'TOTAL', '', '', t.qty, '', '', '',
+      t.totalCost, t.grossSale, t.discountAmount, t.netSale, t.totalProfit,
+      t.marginPct, t.markupPct, t.gstOnSale, t.gstOnPurchase, t.gstPayable, t.invoiceTotal
+    ]);
+
+    lines.push([]);
+    lines.push(['GST rate (%)', Calc.num(state.gstPct)]);
+    lines.push(['Note', 'Prices exclude GST. Discount applies to the selling price before GST. GST payable = GST on sale - GST on purchase. GST is not profit.']);
+    lines.push(['Generated', new Date().toLocaleString('en-GB')]);
+
+    var csv = lines.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'textile-trade-profit-gst-working.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  $('btn-csv').addEventListener('click', function () {
+    var btn = this;
+    downloadCsv();
+    flashButton(btn, 'Downloaded!');
+    announce('CSV file downloaded.');
+  });
+
+  /* ---------- start ---------- */
+
+  load();
+  gstInput.value = state.gstPct;
+  renderTable();
+  recalc();
+})();
+</script>
+</body>
+</html>

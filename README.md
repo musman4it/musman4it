@@ -73,6 +73,22 @@ A free guide by **Panaversity** (December 2026, *“Free to share”*): how to c
 
 ---
 
+## 🧰 Free Tools
+
+### Textile Trade Services — Profit & GST Calculator
+
+A **complimentary, single-task web app** built for a chemical shop: enter cost, selling price, quantity and discount (all excluding GST) and instantly see **real profit, margin, GST payable and invoice total**. Three sample items preloaded, GST rate editable (default 18%), phone + desktop friendly, and data stays in your browser only.
+
+| Resource | Link |
+|---|---|
+| 🌐 Live app | [textile-trade-profit-calculator.musman4it.workers.dev](https://textile-trade-profit-calculator.musman4it.workers.dev) |
+| 📱 Step-by-step build guide (Roman Urdu + English) | [guides/textile-trade-profit-calculator.md](guides/textile-trade-profit-calculator.md) |
+| 💻 App source code | [apps/textile-trade-profit-calculator](apps/textile-trade-profit-calculator) |
+
+> Free forever — no login, no ads, nothing uploaded. **GST is not profit.** Not tax advice; confirm GST rate and input-tax adjustment with your tax consultant.
+
+---
+
 ## 📚 Learning in Public
 
 - **[Step 01 — Build your first remote MCP server](guides/step-01-hello-world-mcp.md)** — complete beginner-friendly walkthrough: from forking the bootcamp repo to deploying on Cloudflare Workers, testing in Claude & ChatGPT, and submitting.
