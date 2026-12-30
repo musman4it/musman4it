@@ -659,7 +659,7 @@ Profile README mein naya **"Free Tools"** section add kiya:
 
 ```bash
 git add apps/textile-trade-profit-calculator guides/textile-trade-profit-calculator.md README.md
-git commit -m "Add Textile Trade Services Profit & GST Calculator app and step-by-step guide"
+git commit -m "Add TTS Profit & GST Calculator app and step-by-step guide"
 git push origin main
 ```
 
