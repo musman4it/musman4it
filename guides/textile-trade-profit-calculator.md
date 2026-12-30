@@ -4,6 +4,8 @@
 
 Assalam-o-Alaikum! Is guide mein hum ek **real, kaam ki cheez** banayenge — ek chhoti si web app jo ek chemical shop **"Textile Trade Services"** ke liye banayi gayi hai. Hum shuru se aakhir tak har step dekhenge: **problem samajhna → formula banana → code likhna → test karna → design karna → deploy karna → GitHub par publish karna.**
 
+> **Update (Dec 2026):** Yeh guide original **v1 build walkthrough** hai. Live app ab ek **universal blank form** hai — apne items, Qty, per-unit rates, discount aur warehouse/delivery/off-loading expenses ke saath, plus clean Sales Tax Invoice printing. Calculator aur normal invoice printing **hamesha free** hain; ek optional one-time **Pro** add-on save / reopen / revise (same invoice number ke saath **Revised**) ki sahulat deta hai. Current features, setup aur tests ke liye [app README](../apps/textile-trade-profit-calculator/README.md) dekhein.
+
 - 🌐 **Live app:** https://textile-trade-profit-calculator.musman4it.workers.dev
 - 💻 **Source code:** [`apps/textile-trade-profit-calculator/`](../apps/textile-trade-profit-calculator/)
 - 🧮 **App ka README:** [README.md](../apps/textile-trade-profit-calculator/README.md)

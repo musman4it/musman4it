@@ -1,704 +1,1695 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Textile Trade Services — Profit &amp; GST Calculator</title>
-<meta name="description" content="A free single-task profit and GST calculator for Textile Trade Services. Enter cost, selling price, quantity and discount to see profit per kg, margin, GST payable and the final invoice — item by item.">
-<meta name="author" content="Muhammad Usman">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Textile Trade Services — Profit &amp; GST Calculator">
-<meta property="og:description" content="Know your real profit — before GST. Enter cost, selling price, quantity and discount; see profit, margin, GST payable and the invoice total.">
-<meta name="theme-color" content="#0e2536">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2536'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23e8a33d'%3ET%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free universal Profit &amp; GST calculator — a blank form for any business. Fill items, see GST and net amounts automatically, print a clean sales tax invoice with both parties' details.">
+  <title>Profit &amp; GST Calculator — Universal Blank Form for Sales Tax Invoice</title>
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="topline">
+  <div class="app-shell">
+    <header class="topbar">
       <div class="brand">
-        <div class="mono" aria-hidden="true">TTS</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/>
+            <path d="M9 7h6M9 11h1.5M12 11h1.5M15 11h.01M9 14.5h1.5M12 14.5h1.5M15 14.5h.01M9 18h6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="brand-shop">Universal Blank Form</p>
+          <h1>Profit &amp; GST Calculator</h1>
+        </div>
+      </div>
+
+      <div class="top-settings" role="group" aria-label="Calculator settings">
+        <label class="setting" for="gst-input">
+          <span class="setting-label">GST Rate</span>
+          <span class="setting-field">
+            <input id="gst-input" type="text" inputmode="decimal" value="18" autocomplete="off" aria-label="GST rate percent">
+            <span class="suffix">%</span>
+          </span>
+        </label>
+        <div class="setting">
+          <span class="setting-label" id="disc-mode-label">Discount Type</span>
+          <div class="seg" role="group" aria-labelledby="disc-mode-label">
+            <button type="button" class="seg-btn is-active" id="seg-pct" data-mode="pct" aria-pressed="true">%</button>
+            <button type="button" class="seg-btn" id="seg-amt" data-mode="amt" aria-pressed="false">Rs</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="pro-bar" id="pro-bar" aria-label="Saved invoices (Pro)">
+      <div class="pro-bar-info">
+        <span class="pro-pill" id="pro-pill">PRO</span>
+        <p class="pro-bar-text" id="pro-bar-text">Save final invoices &amp; fix a wrong price or discount later — one-time unlock.</p>
+      </div>
+      <div class="pro-bar-actions">
+        <button class="btn btn-outline btn-sm" id="btn-save-invoice" type="button">Save Invoice</button>
+        <button class="btn btn-outline btn-sm" id="btn-saved" type="button">Saved Invoices <span class="count-pill" id="saved-count">0</span></button>
+        <button class="btn btn-ghost btn-sm" id="btn-new-invoice" type="button" hidden>Start New Invoice</button>
+      </div>
+    </section>
+
+    <main class="sheet">
+      <div class="sheet-head">
         <div>
-          <span class="brand-name">Textile Trade Services</span>
-          <span class="brand-sub">Profit &amp; GST Calculator</span>
+          <h2 class="sheet-title">Items</h2>
+          <p class="sheet-sub">Fill the blank form — Item A, Item B … enter per-unit rates and Qty; GST and NET calculate automatically.</p>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn btn-outline" id="btn-add" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add Row</span>
+          </button>
+          <button class="btn btn-ghost" id="btn-clear" type="button">Clear All</button>
+          <button class="btn btn-primary" id="btn-print" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg>
+            <span>Print / Save PDF</span>
+          </button>
         </div>
       </div>
-      <span class="pill">Complimentary shop tool · Free</span>
-    </div>
-    <div class="hero-copy">
-      <p class="eyebrow">Chemical &amp; textile trade supplies</p>
-      <h1>Know your <em>real profit</em> — before GST.</h1>
-      <p class="lede">Enter cost, selling price, quantity and discount. See profit, margin, GST payable and the final invoice — item by item.</p>
+
+      <div class="table-wrap">
+        <table class="items-table" id="items-table">
+          <thead>
+            <tr>
+              <th class="col-sr" scope="col">Sr. No.</th>
+              <th class="col-name" scope="col">Item Name</th>
+              <th class="col-num col-qty" scope="col">Qty <span class="th-sub">blank = 1</span></th>
+              <th class="col-num col-cost" scope="col">Cost Price / Unit <span class="th-sub">Rs · purchase rate, excl. GST</span></th>
+              <th class="col-num col-sale" scope="col">Sale Price / Unit <span class="th-sub">Rs · selling rate, without GST</span></th>
+              <th class="col-num col-gst col-auto" scope="col"><span id="gst-col-title">GST 18%</span> <span class="th-sub">auto · line total</span></th>
+              <th class="col-num col-disc" scope="col"><span id="disc-col-title">Discount (%)</span></th>
+              <th class="col-num col-net col-auto" scope="col">Net <span class="th-sub">auto · incl. GST</span></th>
+              <th class="col-x" scope="col"><span class="sr-only">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+          <tfoot>
+            <tr class="totals-row">
+              <td colspan="2" class="tot-label">Total</td>
+              <td class="num" id="foot-qty" data-label="Total Qty">0</td>
+              <td class="num" id="foot-cost" data-label="Cost Total">Rs 0.00</td>
+              <td class="num" id="foot-sale" data-label="Sale Total">Rs 0.00</td>
+              <td class="num num-strong" id="foot-gst" data-label="GST Total">Rs 0.00</td>
+              <td class="num" id="foot-disc" data-label="Discount Total">Rs 0.00</td>
+              <td class="num num-strong" id="foot-net" data-label="Net Total">Rs 0.00</td>
+              <td class="col-x"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="table-hint" id="calc-hint">Discount % is applied to Sale Price × Qty before GST. Qty blank counts as 1. GST and Net update automatically as you type. All prices exclude GST.</p>
+
+      <section class="expenses" aria-labelledby="exp-title">
+        <div class="exp-head">
+          <h3 class="exp-title" id="exp-title">Additional Expenses</h3>
+          <p class="exp-sub">Warehouse, delivery &amp; off-loading — added to cost and reduce profit only. Never shown on the printed invoice.</p>
+        </div>
+        <div class="exp-grid">
+          <label class="exp-field" for="exp-warehouse">
+            <span class="exp-label">Warehouse Expense</span>
+            <span class="exp-input-wrap"><span class="exp-prefix">Rs</span><input id="exp-warehouse" class="exp-input" data-exp="warehouse" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></span>
+          </label>
+          <label class="exp-field" for="exp-delivery">
+            <span class="exp-label">Delivery Expense</span>
+            <span class="exp-input-wrap"><span class="exp-prefix">Rs</span><input id="exp-delivery" class="exp-input" data-exp="delivery" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></span>
+          </label>
+          <label class="exp-field" for="exp-offloading">
+            <span class="exp-label">Off-loading Expense</span>
+            <span class="exp-input-wrap"><span class="exp-prefix">Rs</span><input id="exp-offloading" class="exp-input" data-exp="offloading" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></span>
+          </label>
+          <div class="exp-total">
+            <span class="exp-label">Total Expenses</span>
+            <strong id="exp-total">Rs 0.00</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary" aria-label="Totals">
+        <div class="sum-card sum-profit" id="card-profit">
+          <p class="sum-label" id="sum-profit-label">Total Profit (ex-GST)</p>
+          <p class="sum-value" id="sum-profit">Rs 0.00</p>
+          <p class="sum-sub" id="sum-profit-sub">Margin 0.00% · Markup 0.00%</p>
+        </div>
+        <div class="sum-card">
+          <p class="sum-label">Net Sale (ex-GST)</p>
+          <p class="sum-value" id="sum-netsale">Rs 0.00</p>
+          <p class="sum-sub" id="sum-netsale-sub">Sale − Discount</p>
+        </div>
+        <div class="sum-card" id="card-gst">
+          <p class="sum-label">GST Payable (net)</p>
+          <p class="sum-value" id="sum-gst">Rs 0.00</p>
+          <p class="sum-sub" id="sum-gst-sub">Output GST − Input GST</p>
+        </div>
+        <div class="sum-card sum-invoice">
+          <p class="sum-label">Net Invoice Total</p>
+          <p class="sum-value" id="sum-invoice">Rs 0.00</p>
+          <p class="sum-sub" id="sum-invoice-sub">Net sale + GST @ 18%</p>
+        </div>
+      </section>
+
+      <div class="sheet-foot">
+        <p class="footnote">GST is not profit — it is collected on behalf of the government. This free calculator is a helping tool, not tax advice; confirm rates with your tax consultant.</p>
+        <div class="sheet-actions">
+          <button class="btn btn-primary" id="btn-print-2" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg>
+            <span>Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-foot">
+      <p><strong>Profit &amp; GST Calculator</strong> · Universal blank form — free forever.</p>
+      <p>Built by Muhammad Usman · musman4it@gmail.com</p>
+    </footer>
+  </div>
+
+  <!-- Party details modal (shown before printing) -->
+  <div class="modal-overlay" id="print-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Print / Save PDF</h2>
+          <p class="modal-sub">Enter party details for the sales invoice — both parties will appear on every print.</p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="print-form" novalidate>
+        <div class="inv-meta-grid">
+          <div class="f-row">
+            <label class="f-label" for="inv-no">Invoice No. <span class="req" id="inv-no-req" hidden>*</span></label>
+            <input class="f-input" id="inv-no" name="inv-no" type="text" maxlength="40" autocomplete="off" placeholder="e.g. INV-0001">
+          </div>
+          <div class="f-row">
+            <label class="f-label" for="inv-date">Invoice Date <span class="req" id="inv-date-req" hidden>*</span></label>
+            <input class="f-input" id="inv-date" name="inv-date" type="date">
+          </div>
+        </div>
+        <div class="party-grid">
+          <fieldset class="party-box">
+            <legend><span class="party-tag">Seller</span> Party Who Made</legend>
+            <div class="f-row">
+              <label class="f-label" for="seller-name">Party Name <span class="req">*</span></label>
+              <input class="f-input" id="seller-name" name="seller-name" type="text" autocomplete="organization" placeholder="e.g. Your Shop / Company Name">
+            </div>
+            <div class="f-row">
+              <label class="f-label" for="seller-ntn">NTN Number</label>
+              <input class="f-input" id="seller-ntn" name="seller-ntn" type="text" autocomplete="off" placeholder="e.g. 1234567-8">
+            </div>
+            <div class="f-row">
+              <label class="f-label" for="seller-stn">STN</label>
+              <input class="f-input" id="seller-stn" name="seller-stn" type="text" autocomplete="off" placeholder="e.g. 1234567890123">
+            </div>
+            <div class="f-row">
+              <label class="f-label" for="seller-address">Address</label>
+              <input class="f-input" id="seller-address" name="seller-address" type="text" autocomplete="street-address" placeholder="Shop #, Street, City">
+            </div>
+            <div class="f-row">
+              <label class="f-label" for="seller-contact">Contact Number</label>
+              <input class="f-input" id="seller-contact" name="seller-contact" type="tel" autocomplete="tel" placeholder="e.g. 0300-1234567">
+            </div>
+          </fieldset>
+
+          <fieldset class="party-box">
+            <legend><span class="party-tag buyer">Buyer</span> Party For Whom</legend>
+            <div class="f-row">
+              <label class="f-label" for="buyer-name">Party Name <span class="req">*</span></label>
+              <input class="f-input" id="buyer-name" name="buyer-name" type="text" autocomplete="organization" placeholder="e.g. Customer / Buyer Name">
+            </div>
+            <div class="f-row">
+              <label class="f-label" for="buyer-ntn">NTN Number</label>
+              <input class="f-input" id="buyer-ntn" name="buyer-ntn" type="text" autocomplete="off" placeholder="e.g. 7654321-0">
+            </div>
+            <div class="f-row">
+              <label class="f-label" for="buyer-stn">STN</label>
+              <input class="f-input" id="buyer-stn" name="buyer-stn" type="text" autocomplete="off" placeholder="e.g. 9876543210123">
+            </div>
+            <div class="f-row">
+              <label class="f-label" for="buyer-address">Address</label>
+              <input class="f-input" id="buyer-address" name="buyer-address" type="text" autocomplete="street-address" placeholder="Factory / Office address, City">
+            </div>
+            <div class="f-row">
+              <label class="f-label" for="buyer-contact">Contact Number</label>
+              <input class="f-input" id="buyer-contact" name="buyer-contact" type="tel" autocomplete="tel" placeholder="e.g. 0321-1234567">
+            </div>
+          </fieldset>
+        </div>
+
+        <p class="modal-note">The printout is a clean <strong>Sales Tax Invoice</strong> — item name, qty, rate, amount, discount, GST and net only. Cost price and profit stay on this screen and are never printed.</p>
+
+        <p class="modal-error" id="modal-error" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel">Cancel</button>
+          <button type="button" class="btn btn-outline" id="btn-do-save" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+            <span id="btn-do-save-label">Save Invoice</span>
+          </button>
+          <button type="submit" class="btn btn-primary" id="btn-do-print">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v6H7z"/></svg>
+            <span>Print / Save PDF</span>
+          </button>
+        </div>
+      </form>
     </div>
   </div>
-</header>
 
-<main>
-  <div class="print-only print-head">
-    <h1>Textile Trade Services — Profit &amp; GST Working</h1>
-    <p id="print-meta"></p>
-  </div>
-
-  <!-- SETTINGS + ACTIONS -->
-  <section class="wrap controls-card no-print" aria-label="Settings and actions">
-    <div class="gst-group">
-      <label class="gst-label" for="gst-input">GST rate</label>
-      <div class="gst-field">
-        <input id="gst-input" type="number" inputmode="decimal" min="0" max="100" step="any" value="18" aria-describedby="gst-hint">
-        <span class="pct" aria-hidden="true">%</span>
+  <!-- Pro unlock modal (offline signed activation code) -->
+  <div class="modal-overlay" id="pro-modal" hidden>
+    <div class="modal modal-pro" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+      <div class="modal-head">
+        <div>
+          <span class="pro-pill">PRO</span>
+          <h2 id="pro-title">Save &amp; Revise Invoices</h2>
+          <p class="modal-sub">One-time purchase — works offline. No monthly fee, no account.</p>
+        </div>
+        <button type="button" class="modal-close" id="pro-close" aria-label="Close Pro unlock">&times;</button>
       </div>
-      <span class="gst-hint" id="gst-hint">Default 18%. Change it if your invoice rate is different.</span>
-    </div>
-
-    <div class="actions">
-      <button class="btn btn-primary" id="btn-add" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span class="btn-txt">Add item</span>
-      </button>
-      <button class="btn btn-outline" id="btn-copy" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-        <span class="btn-txt">Copy summary</span>
-      </button>
-      <button class="btn btn-outline" id="btn-csv" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
-        <span class="btn-txt">Download CSV</span>
-      </button>
-      <button class="btn btn-outline" id="btn-print" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V4h10v4"/><rect x="4" y="8" width="16" height="9" rx="2"/><path d="M7 14h10v6H7z"/></svg>
-        <span class="btn-txt">Print / Save PDF</span>
-      </button>
-      <button class="btn btn-ghost" id="btn-sample" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-        <span class="btn-txt">Reset to sample</span>
-      </button>
-    </div>
-
-    <p class="trust-line">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      <span>Everything runs in your browser — entries are saved on this device only. Nothing is uploaded.</span>
-    </p>
-  </section>
-
-  <!-- SUMMARY CARDS -->
-  <section class="wrap summary" aria-label="Totals">
-    <article class="sum-card sum-profit" id="card-profit">
-      <p class="sum-label"><span id="sum-profit-label">Total Profit</span><span class="sum-tag">ex-GST</span></p>
-      <p class="sum-value" id="sum-profit">Rs 0.00</p>
-      <p class="sum-sub" id="sum-profit-sub">Overall margin 0.00% · Markup 0.00%</p>
-    </article>
-    <article class="sum-card">
-      <p class="sum-label">Net Sales<span class="sum-tag">ex-GST</span></p>
-      <p class="sum-value" id="sum-net-sale">Rs 0.00</p>
-      <p class="sum-sub" id="sum-net-sub">Gross 0 − discount 0</p>
-    </article>
-    <article class="sum-card" id="card-gst">
-      <p class="sum-label">GST Payable<span class="sum-tag">net</span></p>
-      <p class="sum-value" id="sum-gst">Rs 0.00</p>
-      <p class="sum-sub" id="sum-gst-sub">Output GST − input GST</p>
-    </article>
-    <article class="sum-card">
-      <p class="sum-label">Invoice Total<span class="sum-tag">incl. GST</span></p>
-      <p class="sum-value" id="sum-invoice">Rs 0.00</p>
-      <p class="sum-sub" id="sum-invoice-sub">Customer pays this</p>
-    </article>
-  </section>
-
-  <!-- ITEMS TABLE -->
-  <section class="wrap panel items-panel" id="calculator" aria-labelledby="items-title">
-    <div class="panel-head">
-      <div>
-        <h2 id="items-title">Items &amp; working</h2>
-        <p>All prices are in Rs per kg and exclude GST (“plus GST”). Discount is applied to the selling price before GST.</p>
-      </div>
-      <span class="legend">Live calculation</span>
-    </div>
-
-    <div class="table-wrap">
-      <table class="items-table" id="items-table">
-        <thead>
-          <tr>
-            <th class="th-item" scope="col">Item</th>
-            <th scope="col">Cost Rs/kg <span class="th-x">(+GST)</span></th>
-            <th scope="col">Sell Rs/kg <span class="th-x">(+GST)</span></th>
-            <th scope="col">Qty <span class="th-x">(kg)</span></th>
-            <th scope="col">Discount <span class="th-x">(%)</span></th>
-            <th scope="col">Net sell <span class="th-x">per kg</span></th>
-            <th scope="col">Profit <span class="th-x">per kg</span></th>
-            <th scope="col">Total profit <span class="th-x">ex-GST</span></th>
-            <th scope="col">Margin</th>
-            <th scope="col">Invoice total <span class="th-x">incl. GST</span></th>
-            <th scope="col"><span class="sr-only">Remove</span></th>
-          </tr>
-        </thead>
-        <tbody id="items-body"></tbody>
-        <tfoot id="items-foot">
-          <tr>
-            <td class="foot-label" id="foot-label">Totals</td>
-            <td></td>
-            <td></td>
-            <td id="foot-qty">0</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td class="foot-profit" id="foot-profit">Rs 0.00</td>
-            <td class="foot-profit" id="foot-margin">0.00%</td>
-            <td id="foot-invoice">Rs 0.00</td>
-            <td></td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-
-    <p class="table-note"><span class="dot-red" aria-hidden="true"></span> Red means a loss. Edit any field and every total updates instantly.</p>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="wrap panel how" aria-labelledby="how-title">
-    <p class="kicker">No hidden formulas</p>
-    <h2 id="how-title">How the numbers are worked out</h2>
-    <div class="how-grid">
-      <ul class="formula-list">
-        <li>
-          <strong>Net selling price / kg</strong>
-          <span class="fx">Selling price × (1 − Discount % ÷ 100)</span>
-        </li>
-        <li>
-          <strong>Profit / kg</strong>
-          <span class="fx">Net selling price − Cost per kg</span>
-        </li>
-        <li>
-          <strong>Total profit (ex-GST)</strong>
-          <span class="fx">Profit per kg × Quantity = Net sales − Total cost</span>
-        </li>
-        <li>
-          <strong>Margin %</strong>
-          <span class="fx">Total profit ÷ Net sales × 100</span>
-          <span class="fx-note">Margin is on the selling price. Markup % (on cost) is shown under Total Profit.</span>
-        </li>
-        <li>
-          <strong>GST on sales / Input GST</strong>
-          <span class="fx">Net sales × GST % &nbsp; / &nbsp; Total cost × GST %</span>
-        </li>
-        <li>
-          <strong>GST payable</strong>
-          <span class="fx">GST on sales − Input GST</span>
-          <span class="fx-note">If negative, it is an input-tax credit to carry forward.</span>
-        </li>
-        <li>
-          <strong>Invoice total</strong>
-          <span class="fx">Net sales + GST on sales</span>
-        </li>
+      <ul class="pro-features">
+        <li><strong>Save final invoices</strong> with your own invoice number and date, stored on this device.</li>
+        <li><strong>Reopen &amp; edit</strong> any saved invoice — fix a wrong sale price, quantity or discount.</li>
+        <li><strong>Regenerate as Revised</strong> — same invoice number, marked <em>Revised · Rev 2</em> (or higher).</li>
+        <li><strong>Clean customer invoice</strong> — cost price, expenses and profit are never printed.</li>
       </ul>
+      <p class="pro-free-note">The calculator and normal invoice printing stay <strong>free forever</strong> — Pro only adds saving and revising invoices.</p>
+      <div class="pro-order">
+        <div>
+          <p class="pro-price">Small one-time fee</p>
+          <p class="pro-order-text">Email <a href="mailto:musman4it@gmail.com?subject=Pro%20unlock%20%E2%80%94%20Profit%20%26%20GST%20Calculator">musman4it@gmail.com</a> to order your activation code. After payment we send you one code — paste it below to unlock Pro.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="mailto:musman4it@gmail.com?subject=Pro%20unlock%20%E2%80%94%20Profit%20%26%20GST%20Calculator&amp;body=Please%20send%20me%20the%20one-time%20Pro%20activation%20code.%20Thank%20you.">Email to order</a>
+      </div>
+      <form id="pro-form" novalidate>
+        <label class="f-label pro-code-label" for="pro-code">Activation Code</label>
+        <input class="f-input pro-code-input" id="pro-code" name="pro-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="PRO1.xxxxxxxx.xxxxxxxx">
+        <p class="modal-error" id="pro-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="pro-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="pro-unlock">Unlock Pro</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-      <div class="how-side">
-        <div class="callout">
-          <h3>GST is not your profit.</h3>
-          <p>The customer pays the invoice total, but the GST part belongs to the government after adjusting input GST. What stays with the shop is the <strong>total profit (ex-GST)</strong>. In short: <em>invoice total − purchases incl. GST = profit + GST payable.</em></p>
+  <!-- Saved invoices modal (Pro) -->
+  <div class="modal-overlay" id="saved-modal" hidden>
+    <div class="modal modal-saved" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="saved-title">Saved Invoices</h2>
+          <p class="modal-sub">Open a saved invoice to fix a wrong price or discount, then print it again as Revised.</p>
         </div>
-        <div class="assumptions">
-          <h3>Good to know</h3>
-          <ul>
-            <li>Prices are entered excluding GST — exactly as “Rs 95 plus GST”.</li>
-            <li>Discount is a trade discount on the selling price, applied before GST.</li>
-            <li>Assumes input GST can be fully adjusted against output GST in the same period. Confirm rates and rules with your tax consultant.</li>
-            <li>This is a calculator, not tax advice. Nothing is uploaded or shared.</li>
-          </ul>
-        </div>
+        <button type="button" class="modal-close" id="saved-close" aria-label="Close saved invoices">&times;</button>
+      </div>
+      <div class="saved-list" id="saved-list"></div>
+      <p class="saved-empty" id="saved-empty">No saved invoices yet. Fill the form, click <strong>Save Invoice</strong>, and it will appear here.</p>
+      <p class="modal-note">Saved on this device only — nothing is uploaded. Cost price and profit stay in this calculator and are never printed on the invoice.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="saved-close-btn">Close</button>
       </div>
     </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p><strong>Textile Trade Services</strong> · Profit &amp; GST Calculator — complimentary single-task tool.</p>
-    <p class="foot-meta">Built by <a href="mailto:musman4it@gmail.com">Muhammad Usman</a> · Free forever · No login · Data stays in your browser</p>
   </div>
-</footer>
 
-<span id="status" class="sr-only" role="status" aria-live="polite"></span>
+  <!-- Print-only invoice (built from the current form + party details) -->
+  <section id="invoice-print" aria-hidden="true"></section>
 
-<script src="calc.js"></script>
-<script>
-(function () {
-  'use strict';
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  var STORAGE_KEY = 'tts-profit-gst-calculator-v1';
-  var SAMPLE_GST = 18;
-  var SAMPLE_ITEMS = [
-    { name: 'Urea Babar Sher', cost: 95, sell: 100, qty: 1000, discount: 2 },
-    { name: 'Soda Ash', cost: 100, sell: 107, qty: 1000, discount: 2 },
-    { name: 'Soda BC', cost: 102, sell: 110, qty: 1000, discount: 2 }
-  ];
+  <script src="calc.js?v=2"></script>
+  <script>
+  (function () {
+    'use strict';
 
-  var state = { gstPct: SAMPLE_GST, items: [] };
-  var nextId = 1;
-
-  function $(id) { return document.getElementById(id); }
-
-  var gstInput = $('gst-input');
-  var tbody = $('items-body');
-  var table = $('items-table');
-  var statusEl = $('status');
-
-  /* ---------- data helpers ---------- */
-
-  function makeItem(src) {
-    src = src || {};
-    return {
-      id: nextId++,
-      name: src.name == null ? '' : String(src.name),
-      cost: src.cost == null ? '' : String(src.cost),
-      sell: src.sell == null ? '' : String(src.sell),
-      qty: src.qty == null ? '' : String(src.qty),
-      discount: src.discount == null ? '' : String(src.discount)
+    var STORAGE_KEY = 'tts-profit-gst-calculator-v2';
+    var SAVED_KEY = 'tts-pro-invoices-v1';
+    var LICENSE_KEY = 'tts-pro-license-v1';
+    var DEFAULT_GST = 18;
+    var DEFAULT_ROWS = 5;
+    var PARTY_FIELDS = ['name', 'ntn', 'stn', 'address', 'contact'];
+    // Public verification key for Pro activation codes (private signing key stays offline).
+    var PRO_PUBLIC_KEY = {
+      kty: 'EC',
+      crv: 'P-256',
+      x: 'fsoBvodRQtVYDkI6qz-HKyf4Pt4vfv_VSs7lCtqjZiU',
+      y: 'MDkutWYcAzl1-IryJq8lZSHT4ahwGWyMHaI3SzTbIk4'
     };
-  }
 
-  function sampleItems() {
-    return SAMPLE_ITEMS.map(makeItem);
-  }
+    var Calc = window.Calc;
+    function $(id) { return document.getElementById(id); }
 
-  function findItem(tr) {
-    if (!tr) return null;
-    var id = Number(tr.getAttribute('data-id'));
-    for (var i = 0; i < state.items.length; i++) {
-      if (state.items[i].id === id) return state.items[i];
+    var gstInput = $('gst-input');
+    var tbody = $('items-body');
+    var modal = $('print-modal');
+    var printForm = $('print-form');
+    var proModal = $('pro-modal');
+    var savedModal = $('saved-modal');
+    var savedList = $('saved-list');
+    var toastEl = $('toast');
+    var toastTimer = null;
+    var lastFocus = null;
+    var nextId = 1;
+
+    var isProUnlocked = false;
+    var proLicense = null;
+    var savedInvoices = [];
+    var activeInvoiceId = null;
+    var activeSignature = null;
+    var pendingProAction = null;
+    var modalIntent = 'print';
+
+    var state = {
+      gstPct: DEFAULT_GST,
+      discountMode: 'pct',
+      items: [],
+      expenses: blankExpenses(),
+      seller: blankParty(),
+      buyer: blankParty(),
+      invoiceNo: '',
+      invoiceDate: todayISO()
+    };
+
+    /* ---------- data helpers ---------- */
+
+    function blankParty() {
+      return { name: '', ntn: '', stn: '', address: '', contact: '' };
     }
-    return null;
-  }
 
-  function esc(value) {
-    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  function setText(id, text) {
-    var el = $(id);
-    if (el) el.textContent = text;
-  }
-
-  function announce(msg) {
-    if (!statusEl) return;
-    statusEl.textContent = '';
-    window.setTimeout(function () { statusEl.textContent = msg; }, 30);
-  }
-
-  /* ---------- persistence (this device only) ---------- */
-
-  function save() {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        gstPct: state.gstPct,
-        items: state.items.map(function (it) {
-          return { name: it.name, cost: it.cost, sell: it.sell, qty: it.qty, discount: it.discount };
-        })
-      }));
-    } catch (e) {
-      /* storage can be blocked (private mode) — the calculator still works */
+    function blankExpenses() {
+      return { warehouse: '', delivery: '', offloading: '' };
     }
-  }
 
-  function load() {
-    try {
-      var raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        var saved = JSON.parse(raw);
-        if (saved && Array.isArray(saved.items)) {
-          state.gstPct = (saved.gstPct === undefined || saved.gstPct === null) ? SAMPLE_GST : saved.gstPct;
-          state.items = saved.items.map(makeItem);
-          return;
-        }
+    function sanitizeExpenses(raw) {
+      var out = blankExpenses();
+      if (raw && typeof raw === 'object') {
+        ['warehouse', 'delivery', 'offloading'].forEach(function (k) {
+          out[k] = raw[k] == null ? '' : String(raw[k]);
+        });
       }
-    } catch (e) { /* ignore corrupt or blocked storage */ }
-    state.gstPct = SAMPLE_GST;
-    state.items = sampleItems();
-  }
-
-  function isSampleState() {
-    if (Calc.num(state.gstPct) !== SAMPLE_GST || state.items.length !== SAMPLE_ITEMS.length) return false;
-    return state.items.every(function (it, i) {
-      var s = SAMPLE_ITEMS[i];
-      return it.name === s.name &&
-        Calc.num(it.cost) === s.cost &&
-        Calc.num(it.sell) === s.sell &&
-        Calc.num(it.qty) === s.qty &&
-        Calc.num(it.discount) === s.discount;
-    });
-  }
-
-  /* ---------- rendering ---------- */
-
-  function renderTable() {
-    if (!state.items.length) {
-      tbody.innerHTML = '<tr class="empty-tr"><td class="empty" colspan="11">No items yet — click <strong>+ Add item</strong> or <strong>Reset to sample</strong>.</td></tr>';
-      table.classList.add('is-empty');
-      return;
+      return out;
     }
-    table.classList.remove('is-empty');
-    tbody.innerHTML = state.items.map(function (it) {
+
+    function normalizedExpenses(exp) {
+      var e = sanitizeExpenses(exp);
+      var out = {};
+      ['warehouse', 'delivery', 'offloading'].forEach(function (k) {
+        out[k] = String(e[k] || '').trim();
+      });
+      return out;
+    }
+
+    function makeItem(src) {
+      src = src || {};
+      return {
+        id: nextId++,
+        name: src.name == null ? '' : String(src.name),
+        qty: src.qty == null ? '' : String(src.qty),
+        cost: src.cost == null ? '' : String(src.cost),
+        sell: src.sell == null ? '' : String(src.sell),
+        discount: src.discount == null ? '' : String(src.discount)
+      };
+    }
+
+    function cleanItemsForSave(items) {
+      var out = [];
+      (Array.isArray(items) ? items : []).forEach(function (it) {
+        if (!it || isBlankItem(it)) return;
+        out.push({
+          name: it.name == null ? '' : String(it.name).trim(),
+          qty: it.qty == null ? '' : String(it.qty).trim(),
+          cost: it.cost == null ? '' : String(it.cost).trim(),
+          sell: it.sell == null ? '' : String(it.sell).trim(),
+          discount: it.discount == null ? '' : String(it.discount).trim()
+        });
+      });
+      return out;
+    }
+
+    function blankItems() {
+      var out = [];
+      for (var i = 0; i < DEFAULT_ROWS; i++) out.push(makeItem({}));
+      return out;
+    }
+
+    function itemLetter(idx) {
+      return idx < 26 ? String.fromCharCode(65 + idx) : String(idx + 1);
+    }
+
+    function isBlankItem(it) {
+      return String(it.name == null ? '' : it.name).trim() === '' &&
+        String(it.qty == null ? '' : it.qty).trim() === '' &&
+        String(it.cost == null ? '' : it.cost).trim() === '' &&
+        String(it.sell == null ? '' : it.sell).trim() === '' &&
+        String(it.discount == null ? '' : it.discount).trim() === '';
+    }
+
+    function hasAnyEntry() {
+      return state.items.some(function (it) { return !isBlankItem(it); });
+    }
+
+    function findItem(tr) {
+      if (!tr) return null;
+      var id = Number(tr.getAttribute('data-id'));
+      for (var i = 0; i < state.items.length; i++) {
+        if (state.items[i].id === id) return state.items[i];
+      }
+      return null;
+    }
+
+    function esc(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function setText(id, text) {
+      var el = $(id);
+      if (el) el.textContent = text;
+    }
+
+    function toast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+    }
+
+    function todayISO() {
+      var d = new Date();
+      var m = d.getMonth() + 1;
+      var day = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+    }
+
+    function formatInvoiceDate(iso) {
+      var text = String(iso || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+        return new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+      var p = text.split('-');
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      if (isNaN(d.getTime())) return text;
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function normParty(p) {
+      var out = blankParty();
+      PARTY_FIELDS.forEach(function (k) {
+        out[k] = String((p && p[k]) == null ? '' : p[k]).trim();
+      });
+      return out;
+    }
+
+    function snapshotFromState() {
+      return {
+        invoiceNo: String(state.invoiceNo == null ? '' : state.invoiceNo).trim(),
+        invoiceDate: /^\d{4}-\d{2}-\d{2}$/.test(String(state.invoiceDate || '')) ? state.invoiceDate : todayISO(),
+        gstPct: String(state.gstPct == null ? '' : state.gstPct).trim(),
+        discountMode: state.discountMode === 'amt' ? 'amt' : 'pct',
+        items: cleanItemsForSave(state.items),
+        expenses: normalizedExpenses(state.expenses),
+        seller: normParty(state.seller),
+        buyer: normParty(state.buyer)
+      };
+    }
+
+    function snapshotSignature(snap) {
+      return JSON.stringify(snap);
+    }
+
+    function hasUnsavedActiveChanges() {
+      if (!activeInvoiceId) return false;
+      var rec = findSaved(activeInvoiceId);
+      if (!rec) return false;
+      return snapshotSignature(snapshotFromState()) !== activeSignature;
+    }
+
+    /* ---------- persistence (this device only) ---------- */
+
+    function sanitizeParty(raw) {
+      var out = blankParty();
+      if (raw && typeof raw === 'object') {
+        PARTY_FIELDS.forEach(function (k) {
+          out[k] = raw[k] == null ? '' : String(raw[k]);
+        });
+      }
+      return out;
+    }
+
+    function save() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          gstPct: state.gstPct,
+          discountMode: state.discountMode,
+          items: state.items.map(function (it) {
+            return { name: it.name, qty: it.qty, cost: it.cost, sell: it.sell, discount: it.discount };
+          }),
+          expenses: state.expenses,
+          seller: state.seller,
+          buyer: state.buyer,
+          invoiceNo: state.invoiceNo,
+          invoiceDate: state.invoiceDate
+        }));
+      } catch (e) { /* storage blocked (private mode) — calculator still works */ }
+    }
+
+    function load() {
+      try {
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var saved = JSON.parse(raw);
+          if (saved && typeof saved === 'object') {
+            state.gstPct = (saved.gstPct === undefined || saved.gstPct === null) ? DEFAULT_GST : String(saved.gstPct);
+            state.discountMode = saved.discountMode === 'amt' ? 'amt' : 'pct';
+            state.expenses = sanitizeExpenses(saved.expenses);
+            state.seller = sanitizeParty(saved.seller);
+            state.buyer = sanitizeParty(saved.buyer);
+            state.invoiceNo = saved.invoiceNo == null ? '' : String(saved.invoiceNo);
+            state.invoiceDate = /^\d{4}-\d{2}-\d{2}$/.test(String(saved.invoiceDate || '')) ? String(saved.invoiceDate) : todayISO();
+            if (Array.isArray(saved.items) && saved.items.length) {
+              state.items = saved.items.map(makeItem);
+              return;
+            }
+          }
+        }
+      } catch (e) { /* corrupt or blocked storage */ }
+      state.gstPct = DEFAULT_GST;
+      state.discountMode = 'pct';
+      state.items = blankItems();
+      state.expenses = blankExpenses();
+      state.invoiceNo = '';
+      state.invoiceDate = todayISO();
+    }
+
+    function sanitizeSavedInvoice(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      var id = raw.id == null ? '' : String(raw.id).trim();
+      var invoiceNo = raw.invoiceNo == null ? '' : String(raw.invoiceNo).trim();
+      if (!id || !invoiceNo) return null;
+      var items = [];
+      if (Array.isArray(raw.items)) {
+        raw.items.forEach(function (it) {
+          if (!it || typeof it !== 'object') return;
+          var clean = {
+            name: it.name == null ? '' : String(it.name).trim(),
+            qty: it.qty == null ? '' : String(it.qty).trim(),
+            cost: it.cost == null ? '' : String(it.cost).trim(),
+            sell: it.sell == null ? '' : String(it.sell).trim(),
+            discount: it.discount == null ? '' : String(it.discount).trim()
+          };
+          if (!isBlankItem(clean)) items.push(clean);
+        });
+      }
+      var issued = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.invoiceDate || '')) ? String(raw.invoiceDate) : todayISO();
+      var created = Number(raw.createdAt);
+      var updated = Number(raw.updatedAt);
+      return {
+        id: id,
+        invoiceNo: invoiceNo,
+        invoiceDate: issued,
+        revision: Math.max(1, Math.floor(Calc.num(raw.revision) || 1)),
+        createdAt: Number.isFinite(created) && created > 0 ? created : Date.now(),
+        updatedAt: Number.isFinite(updated) && updated > 0 ? updated : Date.now(),
+        gstPct: raw.gstPct == null ? String(DEFAULT_GST) : String(raw.gstPct),
+        discountMode: raw.discountMode === 'amt' ? 'amt' : 'pct',
+        items: items,
+        expenses: sanitizeExpenses(raw.expenses),
+        seller: sanitizeParty(raw.seller),
+        buyer: sanitizeParty(raw.buyer)
+      };
+    }
+
+    function loadSavedInvoices() {
+      savedInvoices = [];
+      try {
+        var raw = window.localStorage.getItem(SAVED_KEY);
+        if (!raw) return;
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          savedInvoices = arr.map(sanitizeSavedInvoice).filter(Boolean);
+        }
+      } catch (e) { savedInvoices = []; }
+    }
+
+    function persistSaved() {
+      try {
+        window.localStorage.setItem(SAVED_KEY, JSON.stringify(savedInvoices));
+        return true;
+      } catch (e) {
+        toast('Could not save — browser storage is full or blocked.');
+        return false;
+      }
+    }
+
+    function findSaved(id) {
+      for (var i = 0; i < savedInvoices.length; i++) {
+        if (savedInvoices[i].id === id) return savedInvoices[i];
+      }
+      return null;
+    }
+
+    function invoiceNoExists(no, exceptId) {
+      var key = String(no || '').trim().toLowerCase();
+      if (!key) return false;
+      return savedInvoices.some(function (inv) {
+        return inv.id !== exceptId && inv.invoiceNo.trim().toLowerCase() === key;
+      });
+    }
+
+    function nextInvoiceNo() {
+      var max = 0;
+      savedInvoices.forEach(function (inv) {
+        var m = /^INV-(\d+)$/i.exec(inv.invoiceNo);
+        if (m) max = Math.max(max, parseInt(m[1], 10) || 0);
+      });
+      var num = String(max + 1);
+      while (num.length < 4) num = '0' + num;
+      return 'INV-' + num;
+    }
+
+    function createSavedInvoice(snap) {
+      var now = Date.now();
+      var id = 'inv-' + now.toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      var rec = {
+        id: id,
+        invoiceNo: snap.invoiceNo,
+        invoiceDate: snap.invoiceDate,
+        revision: 1,
+        createdAt: now,
+        updatedAt: now,
+        gstPct: snap.gstPct,
+        discountMode: snap.discountMode,
+        items: snap.items,
+        expenses: snap.expenses,
+        seller: snap.seller,
+        buyer: snap.buyer
+      };
+      savedInvoices.unshift(rec);
+      persistSaved();
+      return rec;
+    }
+
+    function updateSavedInvoice(rec, snap) {
+      rec.invoiceNo = snap.invoiceNo;
+      rec.invoiceDate = snap.invoiceDate;
+      rec.gstPct = snap.gstPct;
+      rec.discountMode = snap.discountMode;
+      rec.items = snap.items;
+      rec.expenses = snap.expenses;
+      rec.seller = snap.seller;
+      rec.buyer = snap.buyer;
+      rec.revision = (rec.revision || 1) + 1;
+      rec.updatedAt = Date.now();
+      persistSaved();
+      return rec;
+    }
+
+    /* ---------- Pro license (offline signed activation code) ---------- */
+
+    function clearStoredLicense() {
+      try { window.localStorage.removeItem(LICENSE_KEY); } catch (e) { /* ignore */ }
+    }
+
+    function b64urlToBytes(text) {
+      var s = String(text || '').replace(/-/g, '+').replace(/_/g, '/');
+      while (s.length % 4) s += '=';
+      var bin = window.atob(s);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function verifyLicenseCode(rawCode) {
+      var code = String(rawCode || '').replace(/\s+/g, '');
+      if (code.indexOf('PRO1.') !== 0) {
+        return { ok: false, error: 'That does not look like a Pro activation code (it starts with PRO1.).' };
+      }
+      var parts = code.split('.');
+      if (parts.length !== 3) {
+        return { ok: false, error: 'The activation code is incomplete. Paste the whole PRO1... code.' };
+      }
+      if (!window.crypto || !window.crypto.subtle) {
+        return { ok: false, unavailable: true, error: 'Activation needs a secure browser context (HTTPS).' };
+      }
+      try {
+        var payloadBytes = b64urlToBytes(parts[1]);
+        var sigBytes = b64urlToBytes(parts[2]);
+        var key = await window.crypto.subtle.importKey(
+          'jwk', PRO_PUBLIC_KEY, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']
+        );
+        var valid = await window.crypto.subtle.verify(
+          { name: 'ECDSA', hash: 'SHA-256' }, key, sigBytes, payloadBytes
+        );
+        if (!valid) {
+          return { ok: false, error: 'This activation code is not valid. Please check you copied the full code.' };
+        }
+        var payload = JSON.parse(new TextDecoder().decode(payloadBytes));
+        if (!payload || payload.v !== 1 || payload.plan !== 'pro') {
+          return { ok: false, error: 'This activation code is not valid for Pro.' };
+        }
+        return {
+          ok: true,
+          license: {
+            id: String(payload.id || ''),
+            name: String(payload.name || ''),
+            issued: String(payload.issued || '')
+          }
+        };
+      } catch (e) {
+        return { ok: false, error: 'Could not read this activation code. Paste the full PRO1... code again.' };
+      }
+    }
+
+    function initPro() {
+      var raw = null;
+      try { raw = window.localStorage.getItem(LICENSE_KEY); } catch (e) { raw = null; }
+      if (!raw) { updateProUI(); return; }
+      var stored = null;
+      try { stored = JSON.parse(raw); } catch (e) { stored = null; }
+      if (!stored || !stored.code) { clearStoredLicense(); updateProUI(); return; }
+      return verifyLicenseCode(stored.code).then(function (res) {
+        if (res.ok) {
+          isProUnlocked = true;
+          proLicense = res.license;
+        } else if (!res.unavailable) {
+          clearStoredLicense();
+        }
+        updateProUI();
+      });
+    }
+
+    /* ---------- overlays ---------- */
+
+    function anyOverlayOpen() {
+      return !modal.hidden || !proModal.hidden || !savedModal.hidden;
+    }
+
+    function openOverlay(el) {
+      if (!el) return;
+      lastFocus = document.activeElement;
+      el.hidden = false;
+      document.body.classList.add('modal-open');
+    }
+
+    function closeOverlay(el) {
+      if (!el) return;
+      el.hidden = true;
+      if (!anyOverlayOpen()) document.body.classList.remove('modal-open');
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        try { lastFocus.focus(); } catch (e) { /* ignore */ }
+      }
+    }
+
+    function openProModal(action) {
+      pendingProAction = action || null;
+      $('pro-error').textContent = '';
+      $('pro-code').value = '';
+      $('pro-unlock').disabled = false;
+      $('pro-unlock').textContent = 'Unlock Pro';
+      openOverlay(proModal);
+      window.setTimeout(function () {
+        var input = $('pro-code');
+        if (input) input.focus();
+      }, 40);
+    }
+
+    function updateProUI() {
+      if (activeInvoiceId && !findSaved(activeInvoiceId)) {
+        activeInvoiceId = null;
+        activeSignature = null;
+      }
+      var bar = $('pro-bar');
+      if (!bar) return;
+      var inv = activeInvoiceId ? findSaved(activeInvoiceId) : null;
+      bar.classList.toggle('is-pro', isProUnlocked);
+      bar.classList.toggle('is-editing', !!inv);
+      setText('pro-pill', inv ? 'EDITING' : (isProUnlocked ? 'PRO ACTIVE' : 'PRO'));
+      setText('saved-count', String(savedInvoices.length));
+      if (inv) {
+        setText('pro-bar-text', 'Editing saved invoice ' + inv.invoiceNo + ' · ' + (inv.revision >= 2 ? 'Revised · ' : '') + 'Rev ' + inv.revision + ' — fix price or discount, then Print / Save PDF to regenerate as Revised.');
+      } else if (isProUnlocked) {
+        setText('pro-bar-text', 'Pro active — save final invoices, reopen & edit them, and regenerate as Revised.');
+      } else {
+        setText('pro-bar-text', 'Save final invoices & fix a wrong price or discount later — one-time unlock.');
+      }
+      $('btn-new-invoice').hidden = !inv;
+      var saveBtn = $('btn-save-invoice');
+      if (saveBtn) saveBtn.title = isProUnlocked ? 'Save this final invoice' : 'Pro — one-time unlock';
+      var savedBtn = $('btn-saved');
+      if (savedBtn) savedBtn.title = isProUnlocked ? 'Open saved invoices' : 'Pro — one-time unlock';
+    }
+
+    /* ---------- rendering ---------- */
+
+    function rowHtml(it, idx) {
+      var n = idx + 1;
+      var gstLabel = 'GST ' + Calc.formatRate(state.gstPct);
+      var discLabel = state.discountMode === 'amt' ? 'Discount (Rs)' : 'Discount (%)';
+      var suffix = state.discountMode === 'amt' ? 'Rs' : '%';
       return '<tr data-id="' + it.id + '">' +
-        '<td class="cell-name" data-label="Item name">' +
-          '<input class="in-name" type="text" data-field="name" value="' + esc(it.name) + '" placeholder="Item name" aria-label="Item name" autocomplete="off" spellcheck="false">' +
+        '<td class="cell-sr" data-label="Sr. No."><span class="sr-badge">' + n + '</span></td>' +
+        '<td class="cell-name" data-label="Item Name">' +
+          '<input class="in in-name" type="text" data-field="name" value="' + esc(it.name) + '" placeholder="Item ' + itemLetter(idx) + '" aria-label="Item name, row ' + n + '" autocomplete="off" spellcheck="false">' +
         '</td>' +
-        '<td data-label="Cost Rs/kg (+GST)">' +
-          '<div class="in-wrap"><span class="cur" aria-hidden="true">Rs</span><input class="in-num" type="number" inputmode="decimal" min="0" step="any" data-field="cost" value="' + esc(it.cost) + '" placeholder="0" aria-label="Cost per kg, excluding GST"></div>' +
+        '<td class="cell-num cell-qty" data-label="Qty">' +
+          '<input class="in in-num in-qty" type="text" inputmode="decimal" data-field="qty" value="' + esc(it.qty) + '" placeholder="1" aria-label="Quantity, row ' + n + ' (blank counts as 1)" autocomplete="off">' +
         '</td>' +
-        '<td data-label="Sell Rs/kg (+GST)">' +
-          '<div class="in-wrap"><span class="cur" aria-hidden="true">Rs</span><input class="in-num" type="number" inputmode="decimal" min="0" step="any" data-field="sell" value="' + esc(it.sell) + '" placeholder="0" aria-label="Selling price per kg, excluding GST"></div>' +
+        '<td class="cell-num" data-label="Cost Price / Unit (Rs)">' +
+          '<input class="in in-num" type="text" inputmode="decimal" data-field="cost" value="' + esc(it.cost) + '" placeholder="0.00" aria-label="Cost price per unit excluding GST, row ' + n + '" autocomplete="off">' +
         '</td>' +
-        '<td data-label="Qty (kg)">' +
-          '<input class="in-num in-qty" type="number" inputmode="decimal" min="0" step="any" data-field="qty" value="' + esc(it.qty) + '" placeholder="0" aria-label="Quantity in kg">' +
+        '<td class="cell-num" data-label="Sale Price / Unit (Rs, excl. GST)">' +
+          '<input class="in in-num" type="text" inputmode="decimal" data-field="sell" value="' + esc(it.sell) + '" placeholder="0.00" aria-label="Sale price per unit without GST, row ' + n + '" autocomplete="off">' +
         '</td>' +
-        '<td data-label="Discount %">' +
-          '<input class="in-num in-disc" type="number" inputmode="decimal" min="0" max="100" step="any" data-field="discount" value="' + esc(it.discount) + '" placeholder="0" aria-label="Discount percent on selling price">' +
+        '<td class="cell-num cell-auto cell-gst" data-label="' + esc(gstLabel) + '"><span class="out-val" data-out="gstValue">&mdash;</span></td>' +
+        '<td class="cell-num cell-disc cell-input-disc" data-label="' + esc(discLabel) + '">' +
+          '<div class="in-wrap"><input class="in in-num in-disc" type="text" inputmode="decimal" data-field="discount" value="' + esc(it.discount) + '" placeholder="0" aria-label="Discount, row ' + n + '" autocomplete="off"><span class="in-suffix' + (state.discountMode === 'amt' ? ' is-rs' : '') + '" data-disc-suffix>' + suffix + '</span></div>' +
         '</td>' +
-        '<td class="out" data-label="Net sell / kg"><span data-out="netSellPerUnit">Rs 0.00</span></td>' +
-        '<td class="out out-profit" data-label="Profit / kg"><span data-out="profitPerUnit">Rs 0.00</span></td>' +
-        '<td class="out out-profit" data-label="Total profit"><span data-out="totalProfit">Rs 0.00</span></td>' +
-        '<td class="out out-profit" data-label="Margin"><span data-out="marginPct">0.00%</span></td>' +
-        '<td class="out out-invoice span-2" data-label="Invoice total (+GST)"><span data-out="invoiceTotal">Rs 0.00</span></td>' +
-        '<td class="cell-del"><button class="del" type="button" aria-label="Remove item" title="Remove item">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
-        '</button></td>' +
+        '<td class="cell-num cell-auto cell-net" data-label="Net (incl. GST)"><span class="out-val out-net" data-out="netAmount">&mdash;</span></td>' +
+        '<td class="cell-x"><button class="del" type="button" aria-label="Remove row ' + n + '" title="Remove row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td>' +
       '</tr>';
-    }).join('');
-  }
-
-  function setOut(tr, key, text, isNegative) {
-    var el = tr.querySelector('[data-out="' + key + '"]');
-    if (!el) return;
-    el.textContent = text;
-    if (isNegative !== undefined) {
-      var td = el.closest('td');
-      if (td) td.classList.toggle('neg', !!isNegative);
     }
-  }
 
-  function recalc() {
-    var result = Calc.calcAll(state.items, state.gstPct);
+    function renderTable() {
+      tbody.innerHTML = state.items.map(rowHtml).join('');
+    }
 
-    state.items.forEach(function (item, i) {
-      var tr = tbody.querySelector('tr[data-id="' + item.id + '"]');
-      if (!tr) return;
-      var r = result.rows[i];
-      setOut(tr, 'netSellPerUnit', Calc.formatMoney(r.netSellPerUnit));
-      setOut(tr, 'profitPerUnit', Calc.formatMoney(r.profitPerUnit), r.profitPerUnit < -0.004);
-      setOut(tr, 'totalProfit', Calc.formatMoney(r.totalProfit), r.totalProfit < -0.004);
-      setOut(tr, 'marginPct', Calc.formatPct(r.marginPct), r.marginPct < -0.004);
-      setOut(tr, 'invoiceTotal', Calc.formatMoney(r.invoiceTotal));
+    function updateDiscLabels() {
+      var isAmt = state.discountMode === 'amt';
+      setText('disc-col-title', isAmt ? 'Discount (Rs)' : 'Discount (%)');
+      setText('calc-hint', (isAmt
+        ? 'Discount Rs is deducted from Sale Price × Qty before GST.'
+        : 'Discount % is applied to Sale Price × Qty before GST.') +
+        ' Qty blank counts as 1. GST and Net update automatically as you type. All prices exclude GST.');
+
+      var pctBtn = $('seg-pct');
+      var amtBtn = $('seg-amt');
+      if (pctBtn) { pctBtn.classList.toggle('is-active', !isAmt); pctBtn.setAttribute('aria-pressed', String(!isAmt)); }
+      if (amtBtn) { amtBtn.classList.toggle('is-active', isAmt); amtBtn.setAttribute('aria-pressed', String(isAmt)); }
+
+      Array.prototype.forEach.call(tbody.querySelectorAll('tr[data-id]'), function (tr) {
+        var td = tr.querySelector('td.cell-disc');
+        if (td) td.setAttribute('data-label', isAmt ? 'Discount (Rs)' : 'Discount (%)');
+        var sfx = tr.querySelector('[data-disc-suffix]');
+        if (sfx) {
+          sfx.textContent = isAmt ? 'Rs' : '%';
+          sfx.classList.toggle('is-rs', isAmt);
+        }
+      });
+    }
+
+    function updateGstLabels() {
+      var rateText = Calc.formatRate(state.gstPct);
+      setText('gst-col-title', 'GST ' + rateText);
+      Array.prototype.forEach.call(tbody.querySelectorAll('tr[data-id] td.cell-gst'), function (td) {
+        td.setAttribute('data-label', 'GST ' + rateText);
+      });
+    }
+
+    function updateSummary(t) {
+      var isLoss = t.profit < -0.004;
+      var profitCard = $('card-profit');
+      if (profitCard) profitCard.classList.toggle('loss', isLoss);
+      setText('sum-profit-label', isLoss ? 'Total Loss (ex-GST)' : 'Total Profit (ex-GST)');
+      setText('sum-profit', Calc.formatMoney(t.profit));
+      var profitSub = 'Margin ' + Calc.formatPct(t.marginPct) + ' \u00b7 Markup ' + Calc.formatPct(t.markupPct);
+      if (t.expenses > 0.004) profitSub = 'After expenses ' + Calc.formatMoney(t.expenses) + ' \u00b7 ' + profitSub;
+      setText('sum-profit-sub', profitSub);
+
+      setText('sum-netsale', Calc.formatMoney(t.netSale));
+      setText('sum-netsale-sub', 'Sale ' + Calc.formatMoney(t.sell) + ' \u2212 Discount ' + Calc.formatMoney(t.discountAmount));
+
+      var isCredit = t.gstPayable < -0.004;
+      var gstCard = $('card-gst');
+      if (gstCard) gstCard.classList.toggle('is-credit', isCredit);
+      setText('sum-gst', Calc.formatMoney(t.gstPayable));
+      setText('sum-gst-sub', isCredit
+        ? 'Input-tax credit: output ' + Calc.formatMoney(t.gstValue) + ' \u2212 input ' + Calc.formatMoney(t.inputGst)
+        : 'Output GST ' + Calc.formatMoney(t.gstValue) + ' \u2212 input ' + Calc.formatMoney(t.inputGst));
+
+      setText('sum-invoice', Calc.formatMoney(t.netAmount));
+      var rate = Calc.num(state.gstPct);
+      setText('sum-invoice-sub', rate > 0
+        ? 'Net sale + GST @ ' + Calc.formatRate(state.gstPct)
+        : 'No GST \u2014 equals net sale (ex-GST)');
+    }
+
+    function updateFoot(t) {
+      setText('foot-qty', Calc.formatQty(t.qty));
+      setText('foot-cost', Calc.formatMoney(t.cost));
+      setText('foot-sale', Calc.formatMoney(t.sell));
+      setText('foot-gst', Calc.formatMoney(t.gstValue));
+      setText('foot-disc', Calc.formatMoney(t.discountAmount));
+      setText('foot-net', Calc.formatMoney(t.netAmount));
+    }
+
+    function recalc() {
+      var result = Calc.calcAll(state.items, state.gstPct, state.discountMode, state.expenses);
+
+      state.items.forEach(function (item, i) {
+        var tr = tbody.querySelector('tr[data-id="' + item.id + '"]');
+        if (!tr) return;
+        var r = result.rows[i];
+        var blank = isBlankItem(item);
+        var gstEl = tr.querySelector('[data-out="gstValue"]');
+        var netEl = tr.querySelector('[data-out="netAmount"]');
+        if (gstEl) gstEl.textContent = blank ? '\u2014' : Calc.formatMoney(r.gstValue);
+        if (netEl) netEl.textContent = blank ? '\u2014' : Calc.formatMoney(r.netAmount);
+        tr.classList.toggle('is-blank', blank);
+      });
+
+      setText('exp-total', Calc.formatMoney(result.totals.expenses));
+      updateSummary(result.totals);
+      updateFoot(result.totals);
+      updateGstLabels();
+    }
+
+    /* ---------- item events ---------- */
+
+    tbody.addEventListener('input', function (event) {
+      var input = event.target.closest('input[data-field]');
+      if (!input) return;
+      var item = findItem(input.closest('tr[data-id]'));
+      if (!item) return;
+      item[input.getAttribute('data-field')] = input.value;
+      recalc();
+      save();
     });
 
-    updateSummary(result.totals);
-    updateFoot(result.totals);
-    updatePrintMeta();
-  }
-
-  function updateSummary(t) {
-    var isLoss = t.totalProfit < -0.004;
-    var profitCard = $('card-profit');
-    if (profitCard) profitCard.classList.toggle('loss', isLoss);
-    setText('sum-profit-label', isLoss ? 'Total Loss' : 'Total Profit');
-    setText('sum-profit', Calc.formatMoney(t.totalProfit));
-    setText('sum-profit-sub', 'Overall margin ' + Calc.formatPct(t.marginPct) + ' · Markup ' + Calc.formatPct(t.markupPct));
-
-    setText('sum-net-sale', Calc.formatMoney(t.netSale));
-    setText('sum-net-sub', 'Gross ' + Calc.formatMoney(t.grossSale) + ' − discount ' + Calc.formatMoney(t.discountAmount));
-
-    setText('sum-gst', Calc.formatMoney(t.gstPayable));
-    var gstCard = $('card-gst');
-    var isCredit = t.gstPayable < -0.004;
-    if (gstCard) gstCard.classList.toggle('is-credit', isCredit);
-    if (isCredit) {
-      setText('sum-gst-sub', 'Input-tax credit of ' + Calc.formatMoney(Math.abs(t.gstPayable)) + ' (output ' + Calc.formatMoney(t.gstOnSale) + ' − input ' + Calc.formatMoney(t.gstOnPurchase) + ')');
-    } else {
-      setText('sum-gst-sub', 'Output GST ' + Calc.formatMoney(t.gstOnSale) + ' − input GST ' + Calc.formatMoney(t.gstOnPurchase));
-    }
-
-    setText('sum-invoice', Calc.formatMoney(t.invoiceTotal));
-    setText('sum-invoice-sub', 'Customer pays this · ' + Calc.formatRate(state.gstPct) + ' GST on net sales');
-  }
-
-  function updateFoot(t) {
-    var count = state.items.length;
-    setText('foot-label', count === 1 ? 'Total · 1 item' : 'Totals · ' + count + ' items');
-    setText('foot-qty', Calc.formatQty(t.qty));
-    setText('foot-profit', Calc.formatMoney(t.totalProfit));
-    setText('foot-margin', Calc.formatPct(t.marginPct));
-    setText('foot-invoice', Calc.formatMoney(t.invoiceTotal));
-    var neg = t.totalProfit < -0.004;
-    var fp = $('foot-profit');
-    var fm = $('foot-margin');
-    if (fp) fp.classList.toggle('neg', neg);
-    if (fm) fm.classList.toggle('neg', neg);
-  }
-
-  function updatePrintMeta() {
-    var meta = $('print-meta');
-    if (!meta) return;
-    var now = new Date();
-    var dateText = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-    var timeText = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-    var count = state.items.length;
-    meta.textContent = 'GST rate: ' + Calc.formatRate(state.gstPct) +
-      ' (all prices exclude GST) · Prepared: ' + dateText + ', ' + timeText +
-      ' · ' + count + (count === 1 ? ' item' : ' items') +
-      ' · Complimentary tool by Muhammad Usman';
-  }
-
-  /* ---------- item events ---------- */
-
-  tbody.addEventListener('input', function (event) {
-    var input = event.target.closest('input[data-field]');
-    if (!input) return;
-    var item = findItem(input.closest('tr[data-id]'));
-    if (!item) return;
-    var field = input.getAttribute('data-field');
-    item[field] = input.value;
-    if (field !== 'name') recalc();
-    save();
-  });
-
-  tbody.addEventListener('change', function (event) {
-    var input = event.target.closest('input[data-field]');
-    if (!input) return;
-    var field = input.getAttribute('data-field');
-    if (field === 'name') return;
-    var raw = input.value.trim();
-    if (raw === '') return;
-    var val = Calc.num(raw);
-    var clamped = field === 'discount' ? Calc.clamp(val, 0, 100) : Math.max(0, val);
-    if (clamped !== val) {
-      input.value = String(clamped);
+    tbody.addEventListener('change', function (event) {
+      var input = event.target.closest('input[data-field]');
+      if (!input) return;
+      var field = input.getAttribute('data-field');
+      if (field === 'name') return;
       var item = findItem(input.closest('tr[data-id]'));
-      if (item) {
+      if (!item) return;
+
+      var raw = input.value.trim();
+      if (raw === '') {
+        item[field] = '';
+        recalc();
+        save();
+        return;
+      }
+
+      var cleaned = raw.replace(/,/g, '');
+      if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(cleaned)) {
+        input.value = '';
+        item[field] = '';
+        recalc();
+        save();
+        return;
+      }
+
+      var val = Calc.num(cleaned);
+      var clamped = val;
+      if (field === 'discount') {
+        clamped = state.discountMode === 'amt'
+          ? Calc.clamp(val, 0, Calc.num(item.sell))
+          : Calc.clamp(val, 0, 100);
+      } else {
+        clamped = Math.max(0, val);
+      }
+
+      if (clamped !== val) {
+        input.value = String(clamped);
+        item[field] = input.value;
+        recalc();
+        save();
+      } else if (item[field] !== input.value) {
         item[field] = input.value;
         recalc();
         save();
       }
-    }
-  });
+    });
 
-  tbody.addEventListener('click', function (event) {
-    var btn = event.target.closest('.del');
-    if (!btn) return;
-    var item = findItem(btn.closest('tr[data-id]'));
-    if (!item) return;
-    var label = item.name ? '“' + item.name + '”' : 'this item';
-    if (!window.confirm('Remove ' + label + '?')) return;
-    state.items = state.items.filter(function (it) { return it.id !== item.id; });
-    renderTable();
-    recalc();
-    save();
-    announce('Item removed.');
-  });
-
-  /* ---------- GST rate ---------- */
-
-  gstInput.addEventListener('input', function () {
-    state.gstPct = gstInput.value;
-    recalc();
-    save();
-  });
-
-  gstInput.addEventListener('change', function () {
-    var raw = gstInput.value.trim();
-    if (raw === '') {
-      state.gstPct = '';
+    tbody.addEventListener('click', function (event) {
+      var btn = event.target.closest('.del');
+      if (!btn) return;
+      var tr = btn.closest('tr[data-id]');
+      var item = findItem(tr);
+      if (!item) return;
+      var idx = state.items.indexOf(item);
+      var label = item.name && item.name.trim() ? '\u201c' + item.name + '\u201d' : 'row ' + (idx + 1);
+      if (!window.confirm('Remove ' + label + '?')) return;
+      state.items.splice(idx, 1);
+      if (!state.items.length) state.items.push(makeItem({}));
+      renderTable();
+      updateDiscLabels();
       recalc();
       save();
-      return;
-    }
-    var val = Calc.num(raw);
-    var clamped = Calc.clamp(val, 0, 100);
-    if (clamped !== val) {
-      gstInput.value = String(clamped);
-      state.gstPct = String(clamped);
+      toast('Row removed.');
+    });
+
+    /* ---------- GST rate ---------- */
+
+    gstInput.addEventListener('input', function () {
+      state.gstPct = gstInput.value;
       recalc();
       save();
-    }
-  });
+    });
 
-  /* ---------- buttons ---------- */
-
-  $('btn-add').addEventListener('click', function () {
-    var item = makeItem({});
-    state.items.push(item);
-    renderTable();
-    recalc();
-    save();
-    var row = tbody.querySelector('tr[data-id="' + item.id + '"]');
-    if (row) {
-      if (row.scrollIntoView) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      var nameInput = row.querySelector('.in-name');
-      if (nameInput) {
-        try { nameInput.focus({ preventScroll: true }); } catch (e) { nameInput.focus(); }
+    gstInput.addEventListener('change', function () {
+      var raw = gstInput.value.trim();
+      if (raw === '' || !/^[+]?(\d+(\.\d*)?|\.\d+)$/.test(raw.replace(/,/g, ''))) {
+        gstInput.value = '0';
+        state.gstPct = '0';
+        recalc();
+        save();
+        return;
       }
-    }
-    announce('New item row added. Enter the item name, cost, selling price, quantity and discount.');
-  });
-
-  $('btn-sample').addEventListener('click', function () {
-    if (!isSampleState() && !window.confirm('Reset to the 3 sample items (Urea Babar Sher, Soda Ash, Soda BC) and GST 18%? Your current entries will be replaced.')) return;
-    state.gstPct = SAMPLE_GST;
-    gstInput.value = SAMPLE_GST;
-    state.items = sampleItems();
-    renderTable();
-    recalc();
-    save();
-    announce('Sample data restored: 3 items and 18% GST.');
-  });
-
-  $('btn-print').addEventListener('click', function () {
-    updatePrintMeta();
-    window.print();
-  });
-  window.addEventListener('beforeprint', updatePrintMeta);
-
-  function flashButton(btn, text) {
-    if (!btn) return;
-    var label = btn.querySelector('.btn-txt');
-    if (!label) return;
-    if (!btn.getAttribute('data-orig')) btn.setAttribute('data-orig', label.textContent);
-    label.textContent = text;
-    if (btn._flashTimer) window.clearTimeout(btn._flashTimer);
-    btn._flashTimer = window.setTimeout(function () {
-      label.textContent = btn.getAttribute('data-orig');
-    }, 1700);
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand('copy');
-        ta.remove();
-        if (ok) resolve(); else reject(new Error('copy failed'));
-      } catch (err) {
-        reject(err);
+      var val = Calc.num(raw);
+      var clamped = Calc.clamp(val, 0, 100);
+      if (clamped !== val) {
+        gstInput.value = String(clamped);
+        state.gstPct = gstInput.value;
+        recalc();
+        save();
+      } else if (state.gstPct !== gstInput.value) {
+        state.gstPct = gstInput.value;
+        recalc();
+        save();
       }
     });
-  }
 
-  function summaryText() {
-    var result = Calc.calcAll(state.items, state.gstPct);
-    var t = result.totals;
-    var lines = [];
-    lines.push('TEXTILE TRADE SERVICES — Profit & GST working');
-    lines.push('GST rate: ' + Calc.formatRate(state.gstPct) + ' (prices exclude GST)');
-    lines.push('');
+    /* ---------- discount mode ---------- */
 
-    if (!state.items.length) {
-      lines.push('(no items)');
-    } else {
-      result.rows.forEach(function (r, i) {
-        var name = state.items[i].name || 'Item ' + (i + 1);
-        lines.push((i + 1) + '. ' + name);
-        lines.push('   Cost ' + Calc.formatMoney(r.cost) + '/kg · Sell ' + Calc.formatMoney(r.sell) + '/kg · Qty ' + Calc.formatQty(r.qty) + ' kg · Discount ' + Calc.formatRate(r.discountPct));
-        lines.push('   Net sell ' + Calc.formatMoney(r.netSellPerUnit) + '/kg · Profit ' + Calc.formatMoney(r.profitPerUnit) + '/kg · Total profit ' + Calc.formatMoney(r.totalProfit) + ' · Margin ' + Calc.formatPct(r.marginPct));
+    Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-mode') === 'amt' ? 'amt' : 'pct';
+        if (state.discountMode === mode) return;
+        state.discountMode = mode;
+        updateDiscLabels();
+        recalc();
+        save();
+        toast('Discount type: ' + (mode === 'amt' ? 'Rs amount' : 'percentage (%)'));
+      });
+    });
+
+    /* ---------- add / clear ---------- */
+
+    $('btn-add').addEventListener('click', function () {
+      var item = makeItem({});
+      state.items.push(item);
+      renderTable();
+      updateDiscLabels();
+      recalc();
+      save();
+      var row = tbody.querySelector('tr[data-id="' + item.id + '"]');
+      if (row) {
+        if (row.scrollIntoView) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        var nameInput = row.querySelector('.in-name');
+        if (nameInput) {
+          try { nameInput.focus({ preventScroll: true }); } catch (e) { nameInput.focus(); }
+        }
+      }
+      toast('Row ' + state.items.length + ' added.');
+    });
+
+    $('btn-clear').addEventListener('click', function () {
+      if (hasAnyEntry() && !window.confirm('Clear all items? This resets the form to blank rows.')) return;
+      state.items = blankItems();
+      state.expenses = blankExpenses();
+      state.invoiceNo = '';
+      state.invoiceDate = todayISO();
+      activeInvoiceId = null;
+      activeSignature = null;
+      syncExpenseInputs();
+      renderTable();
+      updateDiscLabels();
+      recalc();
+      save();
+      updateProUI();
+      toast('Form cleared.');
+    });
+
+    /* ---------- additional expenses (warehouse / delivery / off-loading) ---------- */
+
+    function syncExpenseInputs() {
+      Array.prototype.forEach.call(document.querySelectorAll('.exp-input'), function (input) {
+        var field = input.getAttribute('data-exp');
+        input.value = state.expenses[field] || '';
       });
     }
 
-    lines.push('');
-    lines.push('TOTAL PROFIT (ex-GST): ' + Calc.formatMoney(t.totalProfit) + '  (margin ' + Calc.formatPct(t.marginPct) + ' · markup ' + Calc.formatPct(t.markupPct) + ')');
-    lines.push('Net sales (ex-GST): ' + Calc.formatMoney(t.netSale));
-    lines.push('GST payable (net): ' + Calc.formatMoney(t.gstPayable));
-    lines.push('Invoice total (incl. GST): ' + Calc.formatMoney(t.invoiceTotal));
-    lines.push('');
-    lines.push('GST is not profit — it is collected on behalf of the government.');
-    return lines.join('\n');
-  }
-
-  $('btn-copy').addEventListener('click', function () {
-    var btn = this;
-    copyText(summaryText()).then(function () {
-      flashButton(btn, 'Copied!');
-      announce('Summary copied to clipboard.');
-    }).catch(function () {
-      flashButton(btn, 'Copy failed');
-      announce('Could not copy automatically. Use Download CSV instead.');
+    Array.prototype.forEach.call(document.querySelectorAll('.exp-input'), function (input) {
+      var field = input.getAttribute('data-exp');
+      input.addEventListener('input', function () {
+        state.expenses[field] = input.value;
+        recalc();
+        save();
+      });
+      input.addEventListener('change', function () {
+        var raw = input.value.trim();
+        if (raw === '') {
+          input.value = '';
+          state.expenses[field] = '';
+          recalc();
+          save();
+          return;
+        }
+        var cleaned = raw.replace(/,/g, '');
+        if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(cleaned)) {
+          input.value = '';
+          state.expenses[field] = '';
+          recalc();
+          save();
+          return;
+        }
+        var val = Calc.num(cleaned);
+        var clamped = Math.max(0, val);
+        if (clamped !== val) input.value = String(clamped);
+        state.expenses[field] = input.value;
+        recalc();
+        save();
+      });
     });
-  });
 
-  /* ---------- CSV ---------- */
+    /* ---------- print / save modal ---------- */
 
-  function csvCell(value) {
-    if (value === null || value === undefined) return '';
-    if (typeof value === 'number') {
-      if (!Number.isFinite(value)) return '';
-      return String(Math.round(value * 1000000) / 1000000);
+    function fillModal() {
+      PARTY_FIELDS.forEach(function (k) {
+        var s = $('seller-' + k);
+        var b = $('buyer-' + k);
+        if (s) s.value = state.seller[k] || '';
+        if (b) b.value = state.buyer[k] || '';
+      });
+      $('inv-no').value = state.invoiceNo || '';
+      $('inv-date').value = state.invoiceDate || todayISO();
+      $('modal-error').textContent = '';
+      decorateModalActions();
     }
-    var s = String(value);
-    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
-    return s;
-  }
 
-  function downloadCsv() {
-    var result = Calc.calcAll(state.items, state.gstPct);
-    var t = result.totals;
+    function decorateModalActions() {
+      var pro = isProUnlocked;
+      var saveBtn = $('btn-do-save');
+      var printBtn = $('btn-do-print');
+      saveBtn.hidden = !pro;
+      $('inv-no-req').hidden = !pro;
+      $('inv-date-req').hidden = !pro;
+      var saveFirst = pro && modalIntent === 'save';
+      saveBtn.className = 'btn ' + (saveFirst ? 'btn-primary' : 'btn-outline');
+      printBtn.className = 'btn ' + (saveFirst ? 'btn-outline' : 'btn-primary');
+      $('btn-do-save-label').textContent = activeInvoiceId ? 'Save Revision' : 'Save Final Invoice';
+    }
 
-    var lines = [];
-    lines.push(['Item', 'Cost per kg (ex-GST)', 'Sell per kg (ex-GST)', 'Qty (kg)', 'Discount %', 'Net sell per kg', 'Profit per kg', 'Total cost (ex-GST)', 'Gross sale (ex-GST)', 'Discount amount', 'Net sale (ex-GST)', 'Total profit (ex-GST)', 'Margin %', 'Markup %', 'GST on sale', 'GST on purchase (input)', 'GST payable', 'Invoice total (incl. GST)']);
+    function openPrintModal(intent) {
+      if (intent === 'save' && !isProUnlocked) {
+        openProModal('save');
+        return;
+      }
+      if (!hasAnyEntry()) {
+        toast('Add at least one item first, then ' + (intent === 'save' ? 'save.' : 'print.'));
+        var first = tbody.querySelector('.in-name');
+        if (first) first.focus();
+        return;
+      }
+      modalIntent = (intent === 'save' && isProUnlocked) ? 'save' : 'print';
+      if (isProUnlocked && !activeInvoiceId && !String(state.invoiceNo || '').trim()) {
+        state.invoiceNo = nextInvoiceNo();
+        save();
+      }
+      var titleEl = $('modal-title');
+      var subEl = modal.querySelector('.modal-sub');
+      if (modalIntent === 'save') {
+        if (titleEl) titleEl.textContent = activeInvoiceId ? 'Save Revised Invoice' : 'Save Final Invoice';
+        if (subEl) subEl.textContent = 'Enter invoice number, date and both parties. You can reopen it later to fix a price or discount.';
+      } else {
+        if (titleEl) titleEl.textContent = 'Print / Save PDF';
+        if (subEl) subEl.textContent = 'Enter party details for the sales invoice — both parties will appear on every print.';
+      }
+      fillModal();
+      openOverlay(modal);
+      var focusTarget = !String(state.seller.name || '').trim()
+        ? $('seller-name')
+        : (!String(state.buyer.name || '').trim() ? $('buyer-name') : (modalIntent === 'save' ? $('inv-no') : $('seller-name')));
+      if (focusTarget) window.setTimeout(function () { focusTarget.focus(); }, 40);
+    }
 
-    result.rows.forEach(function (r, i) {
-      lines.push([
-        state.items[i].name || ('Item ' + (i + 1)),
-        r.cost, r.sell, r.qty, r.discountPct, r.netSellPerUnit, r.profitPerUnit,
-        r.totalCost, r.grossSale, r.discountAmount, r.netSale, r.totalProfit,
-        r.marginPct, r.markupPct, r.gstOnSale, r.gstOnPurchase, r.gstPayable, r.invoiceTotal
-      ]);
+    function closeModal() {
+      closeOverlay(modal);
+      var err = $('modal-error');
+      if (err) err.textContent = '';
+    }
+
+    function readModal() {
+      var seller = blankParty();
+      var buyer = blankParty();
+      PARTY_FIELDS.forEach(function (k) {
+        var s = $('seller-' + k);
+        var b = $('buyer-' + k);
+        seller[k] = s ? String(s.value || '').trim() : '';
+        buyer[k] = b ? String(b.value || '').trim() : '';
+      });
+      var noEl = $('inv-no');
+      var dateEl = $('inv-date');
+      return {
+        seller: seller,
+        buyer: buyer,
+        invoiceNo: noEl ? String(noEl.value || '').trim() : '',
+        invoiceDate: dateEl ? String(dateEl.value || '').trim() : ''
+      };
+    }
+
+    function handleModalAction(action) {
+      var errEl = $('modal-error');
+      var data = readModal();
+      errEl.textContent = '';
+
+      if (action === 'save' && !isProUnlocked) {
+        closeModal();
+        openProModal('save');
+        return;
+      }
+      if (!data.seller.name) {
+        errEl.textContent = 'Please enter Party Name of the party who made the invoice (Seller).';
+        $('seller-name').focus();
+        return;
+      }
+      if (!data.buyer.name) {
+        errEl.textContent = 'Please enter Party Name of the party for whom the purchase is made (Buyer).';
+        $('buyer-name').focus();
+        return;
+      }
+
+      var dateVal = /^\d{4}-\d{2}-\d{2}$/.test(data.invoiceDate) ? data.invoiceDate : '';
+      if (action === 'save') {
+        if (!data.invoiceNo) {
+          errEl.textContent = 'Please enter an Invoice No. to save this invoice.';
+          $('inv-no').focus();
+          return;
+        }
+        if (!dateVal) {
+          errEl.textContent = 'Please choose a valid Invoice Date.';
+          $('inv-date').focus();
+          return;
+        }
+      } else if (!dateVal) {
+        dateVal = todayISO();
+      }
+
+      var existing = activeInvoiceId ? findSaved(activeInvoiceId) : null;
+      if (existing && invoiceNoExists(data.invoiceNo, existing.id)) {
+        errEl.textContent = 'Invoice No. "' + data.invoiceNo + '" already exists in Saved Invoices. Open that invoice to revise it, or use a different number.';
+        $('inv-no').focus();
+        return;
+      }
+      if (action === 'save' && !existing && invoiceNoExists(data.invoiceNo, null)) {
+        errEl.textContent = 'Invoice No. "' + data.invoiceNo + '" already exists in Saved Invoices. Open that invoice to revise it, or use a different number.';
+        $('inv-no').focus();
+        return;
+      }
+
+      state.seller = data.seller;
+      state.buyer = data.buyer;
+      state.invoiceNo = data.invoiceNo;
+      state.invoiceDate = dateVal;
+      save();
+
+      var snap = snapshotFromState();
+      var sig = snapshotSignature(snap);
+      var changed = existing ? sig !== activeSignature : false;
+
+      if (action === 'save' && !existing) {
+        var rec = createSavedInvoice(snap);
+        activeInvoiceId = rec.id;
+        activeSignature = snapshotSignature(snapshotFromState());
+        closeModal();
+        updateProUI();
+        toast('Saved ' + rec.invoiceNo + ' · Rev 1.');
+        return;
+      }
+
+      if (existing) {
+        if (changed) {
+          updateSavedInvoice(existing, snap);
+          activeSignature = snapshotSignature(snapshotFromState());
+        } else if (action === 'save') {
+          closeModal();
+          updateProUI();
+          toast('No changes to save — ' + existing.invoiceNo + ' is still Rev ' + existing.revision + '.');
+          return;
+        }
+      }
+
+      closeModal();
+      updateProUI();
+
+      if (action === 'save') {
+        toast('Saved ' + existing.invoiceNo + ' as Revised · Rev ' + existing.revision + '.');
+        return;
+      }
+
+      buildInvoice();
+      window.print();
+      if (existing && changed) {
+        toast('Saved & printed as Revised · Rev ' + existing.revision + '.');
+      }
+    }
+
+    /* ---------- saved invoices (Pro) ---------- */
+
+    function invoiceTotals(inv) {
+      return Calc.calcAll(inv.items, inv.gstPct, inv.discountMode, inv.expenses).totals;
+    }
+
+    function renderSavedList() {
+      if (!savedInvoices.length) {
+        savedList.innerHTML = '';
+        $('saved-empty').hidden = false;
+        return;
+      }
+      $('saved-empty').hidden = true;
+      var sorted = savedInvoices.slice().sort(function (a, b) {
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+      savedList.innerHTML = sorted.map(function (inv) {
+        var totals = invoiceTotals(inv);
+        var active = inv.id === activeInvoiceId;
+        var revBadge = inv.revision >= 2
+          ? '<span class="rev-badge is-revised">Revised · Rev ' + inv.revision + '</span>'
+          : '<span class="rev-badge">Rev ' + inv.revision + '</span>';
+        var updated = new Date(inv.updatedAt || Date.now()).toLocaleString('en-GB', {
+          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        return '<article class="saved-item' + (active ? ' is-active' : '') + '" data-id="' + esc(inv.id) + '">' +
+          '<div class="saved-item-main">' +
+            '<div class="saved-item-top"><strong class="saved-no">' + esc(inv.invoiceNo) + '</strong>' + revBadge + '</div>' +
+            '<p class="saved-meta">Buyer: ' + esc(inv.buyer.name || '\u2014') + ' \u00b7 Date: ' + esc(formatInvoiceDate(inv.invoiceDate)) + ' \u00b7 ' + inv.items.length + ' item' + (inv.items.length === 1 ? '' : 's') + '</p>' +
+            '<p class="saved-meta-sub">Updated ' + esc(updated) + '</p>' +
+          '</div>' +
+          '<div class="saved-item-side">' +
+            '<span class="saved-total">' + esc(Calc.formatMoney(totals.netAmount)) + '</span>' +
+            '<div class="saved-actions">' +
+              '<button type="button" class="btn btn-outline btn-sm" data-act="open" data-id="' + esc(inv.id) + '">' + (active ? 'Reload saved' : 'Open & Edit') + '</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm saved-del" data-act="delete" data-id="' + esc(inv.id) + '">Delete</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    function openSavedModal() {
+      if (!isProUnlocked) {
+        openProModal('saved');
+        return;
+      }
+      renderSavedList();
+      openOverlay(savedModal);
+    }
+
+    function loadInvoiceIntoForm(rec) {
+      state.gstPct = rec.gstPct;
+      state.discountMode = rec.discountMode;
+      state.expenses = sanitizeExpenses(rec.expenses);
+      state.seller = sanitizeParty(rec.seller);
+      state.buyer = sanitizeParty(rec.buyer);
+      state.invoiceNo = rec.invoiceNo;
+      state.invoiceDate = rec.invoiceDate;
+      var items = rec.items.map(function (it) { return makeItem(it); });
+      if (!items.length) items = blankItems();
+      while (items.length < DEFAULT_ROWS) items.push(makeItem({}));
+      state.items = items;
+      activeInvoiceId = rec.id;
+      activeSignature = snapshotSignature(snapshotFromState());
+      gstInput.value = state.gstPct;
+      syncExpenseInputs();
+      renderTable();
+      updateDiscLabels();
+      updateGstLabels();
+      recalc();
+      save();
+      updateProUI();
+    }
+
+    $('btn-save-invoice').addEventListener('click', function () {
+      if (!isProUnlocked) { openProModal('save'); return; }
+      openPrintModal('save');
     });
 
-    lines.push([
-      'TOTAL', '', '', t.qty, '', '', '',
-      t.totalCost, t.grossSale, t.discountAmount, t.netSale, t.totalProfit,
-      t.marginPct, t.markupPct, t.gstOnSale, t.gstOnPurchase, t.gstPayable, t.invoiceTotal
-    ]);
+    $('btn-saved').addEventListener('click', function () {
+      if (!isProUnlocked) { openProModal('saved'); return; }
+      openSavedModal();
+    });
 
-    lines.push([]);
-    lines.push(['GST rate (%)', Calc.num(state.gstPct)]);
-    lines.push(['Note', 'Prices exclude GST. Discount applies to the selling price before GST. GST payable = GST on sale - GST on purchase. GST is not profit.']);
-    lines.push(['Generated', new Date().toLocaleString('en-GB')]);
+    $('btn-new-invoice').addEventListener('click', function () {
+      activeInvoiceId = null;
+      activeSignature = null;
+      state.invoiceNo = '';
+      state.invoiceDate = todayISO();
+      save();
+      updateProUI();
+      toast('Started a new invoice — saved copies are unchanged.');
+    });
 
-    var csv = lines.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
-    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'textile-trade-profit-gst-working.csv';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-  }
+    savedList.addEventListener('click', function (event) {
+      var btn = event.target.closest('button[data-act]');
+      if (!btn) return;
+      var id = btn.getAttribute('data-id');
+      var inv = findSaved(id);
+      if (!inv) return;
+      var act = btn.getAttribute('data-act');
+      if (act === 'open') {
+        if (hasUnsavedActiveChanges()) {
+          var activeRec = findSaved(activeInvoiceId);
+          var msg = activeRec && activeRec.id === inv.id
+            ? 'Discard unsaved changes to ' + inv.invoiceNo + ' and reload the saved copy?'
+            : 'Discard unsaved changes to ' + (activeRec ? activeRec.invoiceNo : 'this invoice') + ' and open ' + inv.invoiceNo + '?';
+          if (!window.confirm(msg)) return;
+        }
+        closeOverlay(savedModal);
+        loadInvoiceIntoForm(inv);
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+        toast('Opened ' + inv.invoiceNo + ' \u00b7 Rev ' + inv.revision + '. Edit, then Print / Save PDF.');
+      } else if (act === 'delete') {
+        if (!window.confirm('Delete saved invoice ' + inv.invoiceNo + '? This cannot be undone.')) return;
+        savedInvoices = savedInvoices.filter(function (x) { return x.id !== id; });
+        if (activeInvoiceId === id) {
+          activeInvoiceId = null;
+          activeSignature = null;
+        }
+        persistSaved();
+        renderSavedList();
+        updateProUI();
+        toast('Saved invoice deleted.');
+      }
+    });
 
-  $('btn-csv').addEventListener('click', function () {
-    var btn = this;
-    downloadCsv();
-    flashButton(btn, 'Downloaded!');
-    announce('CSV file downloaded.');
-  });
+    /* ---------- print modal events ---------- */
 
-  /* ---------- start ---------- */
+    $('btn-print').addEventListener('click', function () { openPrintModal('print'); });
+    $('btn-print-2').addEventListener('click', function () { openPrintModal('print'); });
+    $('modal-close').addEventListener('click', closeModal);
+    $('btn-cancel').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) closeModal();
+    });
 
-  load();
-  gstInput.value = state.gstPct;
-  renderTable();
-  recalc();
-})();
-</script>
+    printForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      handleModalAction('print');
+    });
+    $('btn-do-save').addEventListener('click', function () {
+      handleModalAction('save');
+    });
+
+    /* ---------- Pro modal events ---------- */
+
+    $('pro-close').addEventListener('click', function () { closeOverlay(proModal); pendingProAction = null; });
+    $('pro-cancel').addEventListener('click', function () { closeOverlay(proModal); pendingProAction = null; });
+    proModal.addEventListener('click', function (event) {
+      if (event.target === proModal) { closeOverlay(proModal); pendingProAction = null; }
+    });
+    $('pro-form').addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var errEl = $('pro-error');
+      var btn = $('pro-unlock');
+      var code = $('pro-code').value;
+      errEl.textContent = '';
+      if (!String(code || '').trim()) {
+        errEl.textContent = 'Paste your activation code first.';
+        $('pro-code').focus();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Checking\u2026';
+      var res = await verifyLicenseCode(code);
+      btn.disabled = false;
+      btn.textContent = 'Unlock Pro';
+      if (!res.ok) {
+        errEl.textContent = res.error;
+        $('pro-code').focus();
+        return;
+      }
+      isProUnlocked = true;
+      proLicense = res.license;
+      try {
+        window.localStorage.setItem(LICENSE_KEY, JSON.stringify({
+          code: String(code).replace(/\s+/g, ''),
+          activatedAt: Date.now(),
+          name: res.license.name
+        }));
+      } catch (e) { /* storage blocked; stays unlocked for this session */ }
+      closeOverlay(proModal);
+      updateProUI();
+      toast('Pro unlocked' + (res.license.name ? ' for ' + res.license.name : '') + '.');
+      var next = pendingProAction;
+      pendingProAction = null;
+      if (next === 'save') openPrintModal('save');
+      else if (next === 'saved') openSavedModal();
+    });
+
+    /* ---------- saved modal close events ---------- */
+
+    $('saved-close').addEventListener('click', function () { closeOverlay(savedModal); });
+    $('saved-close-btn').addEventListener('click', function () { closeOverlay(savedModal); });
+    savedModal.addEventListener('click', function (event) {
+      if (event.target === savedModal) closeOverlay(savedModal);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      if (!proModal.hidden) {
+        event.preventDefault();
+        closeOverlay(proModal);
+        pendingProAction = null;
+      } else if (!savedModal.hidden) {
+        event.preventDefault();
+        closeOverlay(savedModal);
+      } else if (!modal.hidden) {
+        event.preventDefault();
+        closeModal();
+      }
+    });
+
+    /* ---------- invoice builder (print only — clean Sales Tax Invoice) ---------- */
+
+    function partyLines(p) {
+      function line(label, value) {
+        return '<div class="inv-line"><span>' + label + ':</span> ' + (value ? esc(value) : '&mdash;') + '</div>';
+      }
+      return '<div class="inv-party-name">' + (p.name ? esc(p.name) : '&mdash;') + '</div>' +
+        line('NTN', p.ntn) +
+        line('STN', p.stn) +
+        line('Address', p.address) +
+        line('Contact', p.contact);
+    }
+
+    function buildInvoice() {
+      var filled = state.items.filter(function (it) { return !isBlankItem(it); });
+      var result = Calc.calcAll(filled, state.gstPct, state.discountMode);
+      var t = result.totals;
+      var rate = Calc.formatRate(state.gstPct);
+      var dateText = formatInvoiceDate(state.invoiceDate || todayISO());
+      var invoiceNo = String(state.invoiceNo || '').trim();
+      var rev = 1;
+      if (activeInvoiceId) {
+        var activeInv = findSaved(activeInvoiceId);
+        if (activeInv) rev = Math.max(1, Math.floor(activeInv.revision || 1));
+      }
+
+      // The printed document is ALWAYS a clean Sales Tax Invoice:
+      // item name, qty, rate, amount, discount, GST and net only. Cost price and profit are never printed.
+      var headCols = ['Sr. No.', 'Item Name', 'Qty', 'Rate (Per Unit)', 'Amount', 'Discount', 'GST ' + rate, 'Net'];
+
+      function cellClass(j) {
+        return j === 0 ? 'c-sr' : (j === 1 ? 'c-item' : 'c-num');
+      }
+
+      var colsHtml = headCols.map(function (c, j) {
+        return '<th class="' + cellClass(j) + '">' + esc(c) + '</th>';
+      }).join('');
+
+      var rowsHtml = result.rows.map(function (r, i) {
+        var it = filled[i];
+        var name = it.name && it.name.trim() ? it.name.trim() : 'Item ' + itemLetter(i);
+        var cells = [String(i + 1), esc(name), Calc.formatQty(r.qty), Calc.formatNumber(r.unitSell), Calc.formatNumber(r.sell), Calc.formatNumber(r.discountAmount), Calc.formatNumber(r.gstValue), Calc.formatNumber(r.netAmount)];
+        return '<tr>' + cells.map(function (c, j) {
+          return '<td class="' + cellClass(j) + '">' + c + '</td>';
+        }).join('') + '</tr>';
+      }).join('');
+
+      if (!result.rows.length) {
+        rowsHtml = '<tr><td class="c-item" colspan="' + headCols.length + '">No items</td></tr>';
+      }
+
+      var totalCells = ['', 'TOTAL', Calc.formatQty(t.qty), '', Calc.formatNumber(t.sell), Calc.formatNumber(t.discountAmount), Calc.formatNumber(t.gstValue), Calc.formatNumber(t.netAmount)];
+      var totalsRow = '<tr class="inv-total-row">' + totalCells.map(function (c, j) {
+        return '<td class="' + cellClass(j) + '">' + c + '</td>';
+      }).join('') + '</tr>';
+
+      var summaryRows = [
+        ['Total Sale (ex-GST)', Calc.formatMoney(t.sell)],
+        ['Discount', Calc.formatMoney(t.discountAmount)],
+        ['Net Sale (ex-GST)', Calc.formatMoney(t.netSale)],
+        ['GST @ ' + rate, Calc.formatMoney(t.gstValue)]
+      ];
+      var summaryHtml = summaryRows.map(function (row) {
+        return '<div class="inv-sum-row"><span>' + esc(row[0]) + '</span><span>' + row[1] + '</span></div>';
+      }).join('');
+      summaryHtml += '<div class="inv-sum-row inv-grand"><span>Net Invoice Total</span><span>' + Calc.formatMoney(t.netAmount) + '</span></div>';
+
+      var wordsHtml = '<div class="inv-words"><strong>Amount in Words:</strong> ' + esc(Calc.amountInWords(t.netAmount)) + '</div>';
+
+      var metaHtml = '';
+      if (invoiceNo) metaHtml += '<div class="inv-date"><span>Invoice No.</span><strong>' + esc(invoiceNo) + '</strong></div>';
+      metaHtml += '<div class="inv-date"><span>Date</span><strong>' + esc(dateText) + '</strong></div>';
+
+      var titleRow = '<div class="inv-title-row"><div class="inv-title">SALES TAX INVOICE</div>' +
+        (rev >= 2 ? '<span class="inv-rev-badge">REVISED \u00b7 REV ' + rev + '</span>' : '') +
+        '</div>';
+      var subtitle = rev >= 2
+        ? 'Computer-generated revised invoice (Rev ' + rev + ')'
+        : 'Computer-generated invoice';
+
+      var html =
+        '<div class="inv-sheet">' +
+          '<div class="inv-head">' +
+            '<div>' +
+              titleRow +
+              '<div class="inv-subtitle">' + subtitle + '</div>' +
+            '</div>' +
+            '<div class="inv-meta">' + metaHtml + '</div>' +
+          '</div>' +
+          '<div class="inv-parties">' +
+            '<div class="inv-party"><div class="inv-party-role">Party Who Made (Seller)</div>' + partyLines(state.seller) + '</div>' +
+            '<div class="inv-party"><div class="inv-party-role">Party For Whom (Buyer)</div>' + partyLines(state.buyer) + '</div>' +
+          '</div>' +
+          '<table class="inv-table"><thead><tr>' + colsHtml + '</tr></thead><tbody>' + rowsHtml + '</tbody><tfoot>' + totalsRow + '</tfoot></table>' +
+          '<div class="inv-note">All prices are excluding GST. Rate is per unit. Discount is applied before GST. GST is shown separately.</div>' +
+          '<div class="inv-bottom">' +
+            '<div class="inv-summary">' + summaryHtml + '</div>' +
+            '<div class="inv-signs">' +
+              '<div class="inv-sign">Seller\'s Signature</div>' +
+              '<div class="inv-sign">Buyer\'s Signature</div>' +
+            '</div>' +
+          '</div>' +
+          wordsHtml +
+          '<div class="inv-foot">Generated with a free universal GST calculator tool</div>' +
+        '</div>';
+
+      $('invoice-print').innerHTML = html;
+    }
+
+    window.addEventListener('beforeprint', buildInvoice);
+
+    /* ---------- start ---------- */
+
+    loadSavedInvoices();
+    load();
+    gstInput.value = state.gstPct;
+    syncExpenseInputs();
+    renderTable();
+    updateDiscLabels();
+    updateGstLabels();
+    recalc();
+    updateProUI();
+    initPro();
+  })();
+  </script>
 </body>
 </html>
