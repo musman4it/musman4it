@@ -75,9 +75,9 @@ A free guide by **Panaversity** (December 2026, *“Free to share”*): how to c
 
 ## 🧰 Free Tools
 
-### Profit & GST Calculator — Universal Blank Form
+### TTS — Profit & GST Calculator (Universal Blank Form)
 
-A **free, universal blank-form web app** for any trader, shop or small business: enter your own items, per-unit cost and sale prices, quantity and discount (all excluding GST) and instantly see **real profit, margin, GST payable and invoice total**, plus a clean **Sales Tax Invoice** with both parties' details. Warehouse, delivery and off-loading expenses show the real profit. Starts blank, GST rate editable (default 18%), phone + desktop friendly, and data stays in your browser only.
+**TTS** is a **free, universal blank-form web app** for any trader, shop or small business: enter your own items, per-unit cost and sale prices, quantity and discount (all excluding GST) and instantly see **real profit, margin, GST payable and invoice total**, plus a clean **Sales Tax Invoice** with both parties' details. Warehouse, delivery and off-loading expenses show the real profit. Starts blank, GST rate editable (default 18%), phone + desktop friendly, and data stays in your browser only.
 
 **Free forever:** normal calculator use and clean invoice printing. An optional one-time **Pro** add-on (offline activation code) adds saving final invoices, reopening them to fix a wrong sale price or discount, and regenerating the customer's invoice as **Revised** with the same invoice number.
 

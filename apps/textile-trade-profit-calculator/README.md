@@ -1,6 +1,6 @@
-# Profit & GST Calculator — Universal Blank Form
+# TTS — Profit & GST Calculator (Universal Blank Form)
 
-A free, **universal blank-form web app** for any trader, shop or small business: fill in your own items, enter per-unit rates with quantity, see GST and Net amounts calculate automatically, add warehouse / delivery / off-loading expenses to see your real profit, and print a clean **Sales Tax Invoice** with both parties' details.
+**TTS** is a free, **universal blank-form web app** for any trader, shop or small business: fill in your own items, enter per-unit rates with quantity, see GST and Net amounts calculate automatically, add warehouse / delivery / off-loading expenses to see your real profit, and print a clean **Sales Tax Invoice** with both parties' details.
 
 The calculator and normal invoice printing are **free forever**. An optional one-time **Pro** unlock adds saving final invoices, reopening them to fix a wrong sale price or discount, and regenerating the customer's invoice as **Revised** with the same invoice number.
 

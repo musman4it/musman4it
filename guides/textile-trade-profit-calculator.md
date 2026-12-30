@@ -1,10 +1,10 @@
-# Textile Trade Services — Profit & GST Calculator: Zero se Live App tak (Step-by-Step Guide)
+# TTS — Profit & GST Calculator: Zero se Live App tak (Step-by-Step Guide)
 
 **Roman Urdu + English · Beginner-friendly · Free forever**
 
-Assalam-o-Alaikum! Is guide mein hum ek **real, kaam ki cheez** banayenge — ek chhoti si web app jo ek chemical shop **"Textile Trade Services"** ke liye banayi gayi hai. Hum shuru se aakhir tak har step dekhenge: **problem samajhna → formula banana → code likhna → test karna → design karna → deploy karna → GitHub par publish karna.**
+Assalam-o-Alaikum! Is guide mein hum ek **real, kaam ki cheez** banayenge — ek chhoti si web app jo ek chemical shop **"TTS"** ke liye banayi gayi hai. Hum shuru se aakhir tak har step dekhenge: **problem samajhna → formula banana → code likhna → test karna → design karna → deploy karna → GitHub par publish karna.**
 
-> **Update (Dec 2026):** Yeh guide original **v1 build walkthrough** hai. Live app ab ek **universal blank form** hai — apne items, Qty, per-unit rates, discount aur warehouse/delivery/off-loading expenses ke saath, plus clean Sales Tax Invoice printing. Calculator aur normal invoice printing **hamesha free** hain; ek optional one-time **Pro** add-on save / reopen / revise (same invoice number ke saath **Revised**) ki sahulat deta hai. Current features, setup aur tests ke liye [app README](../apps/textile-trade-profit-calculator/README.md) dekhein.
+> **Update (Dec 2026):** Yeh guide original **v1 build walkthrough** hai. Live app ka naam **TTS** hai aur woh ab ek **universal blank form** hai — apne items, Qty, per-unit rates, discount aur warehouse/delivery/off-loading expenses ke saath, plus clean Sales Tax Invoice printing. Calculator aur normal invoice printing **hamesha free** hain; ek optional one-time **Pro** add-on save / reopen / revise (same invoice number ke saath **Revised**) ki sahulat deta hai. Current features, setup aur tests ke liye [app README](../apps/textile-trade-profit-calculator/README.md) dekhein.
 
 - 🌐 **Live app:** https://textile-trade-profit-calculator.musman4it.workers.dev
 - 💻 **Source code:** [`apps/textile-trade-profit-calculator/`](../apps/textile-trade-profit-calculator/)
@@ -18,7 +18,7 @@ Assalam-o-Alaikum! Is guide mein hum ek **real, kaam ki cheez** banayenge — ek
 
 ### Dukaan wale ki baat
 
-Chemical shop wala (jaise **Textile Trade Services**) roz yeh hisaab karta hai:
+Chemical shop wala (jaise **TTS**) roz yeh hisaab karta hai:
 
 - Urea Babar Sher: **cost Rs 95 + GST**, **sell Rs 100 + GST**, qty 1000 kg, discount 2%
 - Soda Ash: **cost Rs 100 + GST**, **sell Rs 107 + GST**, qty 1000 kg, discount 2%
@@ -297,7 +297,7 @@ Ab screen banate hain. `index.html` mein 3 hisse hain:
 
 ### 5.1 Header + GST input
 
-- Brand: **Textile Trade Services — Profit & GST Calculator** (complimentary tool)
+- Brand: **TTS — Profit & GST Calculator** (complimentary tool)
 - GST rate Input box (default 18) — editable
 - Action buttons: **+ Add item**, **Copy summary**, **Download CSV**, **Print / Save PDF**, **Reset to sample**
 - 4 summary cards: Total Profit (label badal kar "Total Loss" ho jata hai), Net Sales, GST Payable (credit ho to alag style), Invoice Total
@@ -456,7 +456,7 @@ Isi liye HTML mein har `<td>` par `data-label="Cost Rs/kg (+GST)"` wagera likha 
 
 Print mein buttons, header aur footer chhup jate hain; sirf ek **print-only header** dikhta hai jis mein hota hai:
 
-- "Textile Trade Services — Profit & GST Working"
+- "TTS — Profit & GST Working"
 - GST rate, date/time, items count, "Complimentary tool by Muhammad Usman"
 
 Page size **A4 landscape** set hai, kyunki 11 columns ki table portrait mein fit nahi hoti. `@media print` mein inputs ke borders halke kiye jate hain taake print saaf lage.
@@ -478,7 +478,7 @@ Page size **A4 landscape** set hai, kyunki 11 columns ki table portrait mein fit
 `summaryText()` ek plain-text summary banata hai:
 
 ```
-TEXTILE TRADE SERVICES — Profit & GST working
+TTS — Profit & GST working
 GST rate: 18% (prices exclude GST)
 
 1. Urea Babar Sher
@@ -671,7 +671,7 @@ Phir GitHub par links khol kar confirm kiya ke README, guide, aur source files s
 
 App bhejne ke sath yeh chhota message kaafi hai:
 
-> Assalam-o-Alaikum! Aap ke chemical store **Textile Trade Services** ke liye ek free Profit & GST calculator banaya hai. Ye link kholiye (phone ya computer par):
+> Assalam-o-Alaikum! Aap ke chemical store **TTS** ke liye ek free Profit & GST calculator banaya hai. Ye link kholiye (phone ya computer par):
 > **https://textile-trade-profit-calculator.musman4it.workers.dev**
 >
 > Ismein aap pehle se 3 items (Urea Babar Sher, Soda Ash, Soda BC) dekh sakte hain. Apne item ka **cost (GST ke bina), sell (GST ke bina), qty aur discount** likhein — neeche foran **asli profit, GST payable aur total invoice** dikh jayega. GST rate upar se badal sakte hain (abhi 18% rakha hai). Data aap ke phone mein hi save hota hai. Bilkul free hai, koi login nahi.
