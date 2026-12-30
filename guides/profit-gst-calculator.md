@@ -1,14 +1,14 @@
-# TTS — Profit & GST Calculator: Zero se Live App tak (Step-by-Step Guide)
+# Profit & GST Calculator: Zero se Live App tak (Step-by-Step Guide)
 
 **Roman Urdu + English · Beginner-friendly · Free forever**
 
-Assalam-o-Alaikum! Is guide mein hum ek **real, kaam ki cheez** banayenge — ek chhoti si web app jo ek chemical shop **"TTS"** ke liye banayi gayi hai. Hum shuru se aakhir tak har step dekhenge: **problem samajhna → formula banana → code likhna → test karna → design karna → deploy karna → GitHub par publish karna.**
+Assalam-o-Alaikum! Is guide mein hum ek **real, kaam ki cheez** banayenge — ek chhoti si web app jo traders aur shops ke liye banayi gayi hai. Hum shuru se aakhir tak har step dekhenge: **problem samajhna → formula banana → code likhna → test karna → design karna → deploy karna → GitHub par publish karna.**
 
-> **Update (Dec 2026):** Yeh guide original **v1 build walkthrough** hai. Live app ka naam **TTS** hai aur woh ab ek **universal blank form** hai — apne items, Qty, per-unit rates, discount aur warehouse/delivery/off-loading expenses ke saath, plus clean Sales Tax Invoice printing. Calculator aur normal invoice printing **hamesha free** hain; ek optional one-time **Pro** add-on save / reopen / revise (same invoice number ke saath **Revised**) ki sahulat deta hai. Current features, setup aur tests ke liye [app README](../apps/textile-trade-profit-calculator/README.md) dekhein.
+> **Update (Dec 2026):** Yeh guide original **v1 build walkthrough** hai. Live app ka naam **Profit & GST Calculator** hai aur woh ek **universal blank form** hai — apne items, Qty, per-unit rates, discount aur warehouse/delivery/off-loading expenses ke saath, plus clean Sales Tax Invoice printing. Calculator aur normal invoice printing **hamesha free** hain; ek optional one-time **Pro** add-on save / reopen / revise (same invoice number ke saath **Revised**) ki sahulat deta hai. Current features, setup aur tests ke liye [app README](../apps/profit-gst-calculator/README.md) dekhein.
 
-- 🌐 **Live app:** https://textile-trade-profit-calculator.musman4it.workers.dev
-- 💻 **Source code:** [`apps/textile-trade-profit-calculator/`](../apps/textile-trade-profit-calculator/)
-- 🧮 **App ka README:** [README.md](../apps/textile-trade-profit-calculator/README.md)
+- 🌐 **Live app:** https://profit-gst-calculator.musman4it.workers.dev
+- 💻 **Source code:** [`apps/profit-gst-calculator/`](../apps/profit-gst-calculator/)
+- 🧮 **App ka README:** [README.md](../apps/profit-gst-calculator/README.md)
 
 > Yeh guide padhne ke liye aapko programming aani zaroori **nahi**. Har cheez simple lafzon mein samjhayi gayi hai. Bas dhyan se padhein aur sath sath apne computer par try karein.
 
@@ -18,7 +18,7 @@ Assalam-o-Alaikum! Is guide mein hum ek **real, kaam ki cheez** banayenge — ek
 
 ### Dukaan wale ki baat
 
-Chemical shop wala (jaise **TTS**) roz yeh hisaab karta hai:
+Traders aur shop wale (jaise **Profit & GST Calculator** ke users) roz yeh hisaab karte hain:
 
 - Urea Babar Sher: **cost Rs 95 + GST**, **sell Rs 100 + GST**, qty 1000 kg, discount 2%
 - Soda Ash: **cost Rs 100 + GST**, **sell Rs 107 + GST**, qty 1000 kg, discount 2%
@@ -265,7 +265,7 @@ test('sample rows: Urea profit/kg 3, total 3,000, GST payable 540, invoice 115,6
 Chalane ka tareeqa:
 
 ```bash
-cd textile-trade-profit-calculator
+cd profit-gst-calculator
 node --test test/calc.test.mjs
 ```
 
@@ -297,7 +297,7 @@ Ab screen banate hain. `index.html` mein 3 hisse hain:
 
 ### 5.1 Header + GST input
 
-- Brand: **TTS — Profit & GST Calculator** (complimentary tool)
+- Brand: **Profit & GST Calculator** (complimentary tool)
 - GST rate Input box (default 18) — editable
 - Action buttons: **+ Add item**, **Copy summary**, **Download CSV**, **Print / Save PDF**, **Reset to sample**
 - 4 summary cards: Total Profit (label badal kar "Total Loss" ho jata hai), Net Sales, GST Payable (credit ho to alag style), Invoice Total
@@ -456,7 +456,7 @@ Isi liye HTML mein har `<td>` par `data-label="Cost Rs/kg (+GST)"` wagera likha 
 
 Print mein buttons, header aur footer chhup jate hain; sirf ek **print-only header** dikhta hai jis mein hota hai:
 
-- "TTS — Profit & GST Working"
+- "Profit & GST Working"
 - GST rate, date/time, items count, "Complimentary tool by Muhammad Usman"
 
 Page size **A4 landscape** set hai, kyunki 11 columns ki table portrait mein fit nahi hoti. `@media print` mein inputs ke borders halke kiye jate hain taake print saaf lage.
@@ -478,7 +478,7 @@ Page size **A4 landscape** set hai, kyunki 11 columns ki table portrait mein fit
 `summaryText()` ek plain-text summary banata hai:
 
 ```
-TTS — Profit & GST working
+Profit & GST working
 GST rate: 18% (prices exclude GST)
 
 1. Urea Babar Sher
@@ -566,14 +566,14 @@ App static hai (3 files: `index.html`, `styles.css`, `calc.js`). Hum ne **Cloudf
 
 ```jsonc
 {
-  "name": "textile-trade-profit-calculator",
+  "name": "profit-gst-calculator",
   "compatibility_date": "2026-12-26",
   "observability": { "enabled": true },
   "assets": { "directory": "." }
 }
 ```
 
-- `name` → URL banega `https://textile-trade-profit-calculator.musman4it.workers.dev`
+- `name` → URL banega `https://profit-gst-calculator.musman4it.workers.dev`
 - `assets.directory: "."` → isi folder ki files website banti hain
 
 ### 10.2 `.assetsignore` — dev files website par na jayein
@@ -591,7 +591,7 @@ Isi wajah se live site par `/test/calc.test.mjs`, `/README.md`, `/wrangler.jsonc
 ### 10.3 Deploy commands
 
 ```bash
-cd textile-trade-profit-calculator
+cd profit-gst-calculator
 npx wrangler deploy
 ```
 
@@ -601,8 +601,8 @@ Deploy output:
 
 ```
 Uploaded 3 files
-Uploaded textile-trade-profit-calculator
-  https://textile-trade-profit-calculator.musman4it.workers.dev
+Uploaded profit-gst-calculator
+  https://profit-gst-calculator.musman4it.workers.dev
 ```
 
 ### 10.4 Deploy ke baad verification (sirf deploy output par bharosa na karein!)
@@ -632,9 +632,9 @@ profile-readme/
 ├── guides/
 │   ├── step-01-hello-world-mcp.md
 │   ├── career-guide-2027.md
-│   ├── textile-trade-profit-calculator.md   ← yeh guide
+│   ├── profit-gst-calculator.md   ← yeh guide
 ├── apps/
-│   └── textile-trade-profit-calculator/     ← app ka source
+│   └── profit-gst-calculator/     ← app ka source
 │       ├── index.html
 │       ├── styles.css
 │       ├── calc.js
@@ -658,8 +658,8 @@ Profile README mein naya **"Free Tools"** section add kiya:
 ### 11.3 Commit aur push
 
 ```bash
-git add apps/textile-trade-profit-calculator guides/textile-trade-profit-calculator.md README.md
-git commit -m "Add TTS Profit & GST Calculator app and step-by-step guide"
+git add apps/profit-gst-calculator guides/profit-gst-calculator.md README.md
+git commit -m "Add Profit & GST Calculator app and step-by-step guide"
 git push origin main
 ```
 
@@ -671,8 +671,8 @@ Phir GitHub par links khol kar confirm kiya ke README, guide, aur source files s
 
 App bhejne ke sath yeh chhota message kaafi hai:
 
-> Assalam-o-Alaikum! Aap ke chemical store **TTS** ke liye ek free Profit & GST calculator banaya hai. Ye link kholiye (phone ya computer par):
-> **https://textile-trade-profit-calculator.musman4it.workers.dev**
+> Assalam-o-Alaikum! Aap ke business ke liye ek free Profit & GST Calculator banaya hai. Ye link kholiye (phone ya computer par):
+> **https://profit-gst-calculator.musman4it.workers.dev**
 >
 > Ismein aap pehle se 3 items (Urea Babar Sher, Soda Ash, Soda BC) dekh sakte hain. Apne item ka **cost (GST ke bina), sell (GST ke bina), qty aur discount** likhein — neeche foran **asli profit, GST payable aur total invoice** dikh jayega. GST rate upar se badal sakte hain (abhi 18% rakha hai). Data aap ke phone mein hi save hota hai. Bilkul free hai, koi login nahi.
 >
@@ -702,7 +702,7 @@ npx serve .
 ### Tests chalana
 
 ```bash
-cd textile-trade-profit-calculator
+cd profit-gst-calculator
 node --test test/calc.test.mjs     # 10 math tests
 ```
 
@@ -721,7 +721,7 @@ node --test test/calc.test.mjs     # 10 math tests
 ### Dobara deploy karna
 
 ```bash
-cd textile-trade-profit-calculator
+cd profit-gst-calculator
 npx wrangler deploy
 ```
 

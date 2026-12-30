@@ -75,17 +75,17 @@ A free guide by **Panaversity** (December 2026, *“Free to share”*): how to c
 
 ## 🧰 Free Tools
 
-### TTS — Profit & GST Calculator (Universal Blank Form)
+### Profit & GST Calculator — Universal Blank Form
 
-**TTS** is a **free, universal blank-form web app** for any trader, shop or small business: enter your own items, per-unit cost and sale prices, quantity and discount (all excluding GST) and instantly see **real profit, margin, GST payable and invoice total**, plus a clean **Sales Tax Invoice** with both parties' details. Warehouse, delivery and off-loading expenses show the real profit. Starts blank, GST rate editable (default 18%), phone + desktop friendly, and data stays in your browser only.
+A **free, universal blank-form web app** for any trader, shop or small business: enter your own items, per-unit cost and sale prices, quantity and discount (all excluding GST) and instantly see **real profit, margin, GST payable and invoice total**, plus a clean **Sales Tax Invoice** with both parties' details. Warehouse, delivery and off-loading expenses show the real profit. Starts blank, GST rate editable (default 18%), phone + desktop friendly, and data stays in your browser only.
 
 **Free forever:** normal calculator use and clean invoice printing. An optional one-time **Pro** add-on (offline activation code) adds saving final invoices, reopening them to fix a wrong sale price or discount, and regenerating the customer's invoice as **Revised** with the same invoice number.
 
 | Resource | Link |
 |---|---|
-| 🌐 Live app | [textile-trade-profit-calculator.musman4it.workers.dev](https://textile-trade-profit-calculator.musman4it.workers.dev) |
-| 📱 Guide — v1 build walkthrough (Roman Urdu + English) | [guides/textile-trade-profit-calculator.md](guides/textile-trade-profit-calculator.md) |
-| 💻 App source code + full docs | [apps/textile-trade-profit-calculator](apps/textile-trade-profit-calculator) |
+| 🌐 Live app | [profit-gst-calculator.musman4it.workers.dev](https://profit-gst-calculator.musman4it.workers.dev) |
+| 📱 Guide — v1 build walkthrough (Roman Urdu + English) | [guides/profit-gst-calculator.md](guides/profit-gst-calculator.md) |
+| 💻 App source code + full docs | [apps/profit-gst-calculator](apps/profit-gst-calculator) |
 
 > Calculator and normal invoice printing are free forever — no login, no ads, nothing uploaded. Optional Pro is a one-time purchase and only adds saving, editing and revising saved invoices. **GST is not profit.** Not tax advice; confirm GST rate and input-tax adjustment with your tax consultant.
 

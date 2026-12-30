@@ -1,15 +1,15 @@
-# TTS — Profit & GST Calculator (Universal Blank Form)
+# Profit & GST Calculator — Universal Blank Form
 
-**TTS** is a free, **universal blank-form web app** for any trader, shop or small business: fill in your own items, enter per-unit rates with quantity, see GST and Net amounts calculate automatically, add warehouse / delivery / off-loading expenses to see your real profit, and print a clean **Sales Tax Invoice** with both parties' details.
+A free, **universal blank-form web app** for any trader, shop or small business: fill in your own items, enter per-unit rates with quantity, see GST and Net amounts calculate automatically, add warehouse / delivery / off-loading expenses to see your real profit, and print a clean **Sales Tax Invoice** with both parties' details.
 
 The calculator and normal invoice printing are **free forever**. An optional one-time **Pro** unlock adds saving final invoices, reopening them to fix a wrong sale price or discount, and regenerating the customer's invoice as **Revised** with the same invoice number.
 
-- **Live app:** https://textile-trade-profit-calculator.musman4it.workers.dev
+- **Live app:** https://profit-gst-calculator.musman4it.workers.dev
 - **For:** anyone — universal form, free forever, no sign-up, no upload
 - **Optional Pro:** save / reopen / revise invoices — one-time purchase, offline activation code (email `musman4it@gmail.com`)
 - **Language:** English
 - **Stack:** static HTML + CSS + vanilla JavaScript, hosted as Cloudflare Workers static assets
-- **Tests:** 16 calculation unit tests (Node) + 380 browser end-to-end checks (240 core/free + 140 Pro; Chrome DevTools Protocol, run locally and live)
+- **Tests:** 16 calculation unit tests (Node) + 381 browser end-to-end checks (241 core/free + 140 Pro; Chrome DevTools Protocol, run locally and live)
 - **Privacy:** everything stays in your browser (`localStorage`); nothing is sent anywhere — no account, no server, no payment gateway
 
 ---
@@ -129,9 +129,9 @@ Free users can still use the calculator and print; clicking Save Invoice or Save
 
 ### Seller: issuing activation codes (developer machine only)
 
-The public repo includes the key generator scripts in `tools/`, but **not** the private signing key or sales ledger. `tools/pro-signing-key.json` and `tools/licenses.json` are gitignored locally and are also **excluded from deployment** by `.assetsignore`. **Never commit, upload, email or publish `tools/pro-signing-key.json` or `tools/licenses.json`.**
+The `tools/` folder holds the private signing key and key generator and is **excluded from deployment** by `.assetsignore`. **Never commit, upload, email or publish `tools/pro-signing-key.json` or `tools/licenses.json`.**
 
-- Key pair already generated for the live app (one time): public key is embedded in `index.html`; private key stays locally in `tools/pro-signing-key.json` (never in this repo). **Back it up offline.** Re-running `gen-keys.mjs` creates a new key and invalidates all previously sold codes.
+- Key pair already generated (one time): public key is embedded in `index.html`; private key is in `tools/pro-signing-key.json`. **Back it up offline.** Re-running `gen-keys.mjs` creates a new key and invalidates all previously sold codes.
 - Issue a code after receiving payment:
 
   ```bash
@@ -142,8 +142,6 @@ The public repo includes the key generator scripts in `tools/`, but **not** the 
 - Send the whole code to the buyer. Keep `tools/licenses.json` as your sales ledger.
 
 ---
-
-## Features
 
 - Starts **blank** — 5 empty rows with generic **Item A … Item E** placeholders, no preloaded products, no fixed company branding.
 - Qty column + **per-unit** Cost Price and Sale Price; line totals, GST and Net computed in the background as you type (blank Qty = 1).
@@ -171,8 +169,7 @@ The public repo includes the key generator scripts in `tools/`, but **not** the 
 | `.assetsignore` | Keeps tests, README, dev files and `tools/` off the live website |
 | `tools/gen-keys.mjs` | Developer-only ECDSA P-256 key generator — already run; do not re-run |
 | `tools/keygen.mjs` | Developer-only activation code issuer after payment |
-| `tools/pro-signing-key.json` | **SECRET** private signing key — kept locally/offline only; gitignored, never committed or deployed; back up offline |
-| `tools/licenses.json` | Private sales ledger created locally on first issue — gitignored, never committed or deployed |
+| `tools/pro-signing-key.json` | **SECRET** private signing key (local only, excluded from deploy — back up offline) |
 | `tools/README.md` | Seller guide for issuing and tracking activation codes |
 
 ## Run locally
@@ -195,9 +192,9 @@ node --test test/calc.test.mjs
 # discount, clamping, strings/junk, empty list, 0% GST, formatters, amount in words
 ```
 
-Browser checks (Chrome DevTools Protocol harness, run locally and against the live URL):
+Browser checks (Chrome DevTools Protocol harness, run from the temp test folder against local and live URLs):
 
-- **Core / free E2E: 240 checks** — empty start, qty/per-unit math, expenses, discount modes, responsive cards, print modal, clean Sales Tax Invoice, no cost/profit/expense leak, print meta, etc.
+- **Core / free E2E: 241 checks** — empty start, qty/per-unit math, expenses, discount modes, responsive cards, print modal, clean Sales Tax Invoice, no cost/profit/expense leak, print meta, etc.
 - **Pro E2E: 140 checks** — locked state + Pro modal copy, invalid code rejected, valid ECDSA code unlocks, Save Final Invoice, reload persistence, Saved Invoices list, Open & Edit, unsaved-edit discard prompt when reloading, no-op save keeps revision, fix wrong sale price → print **REVISED · REV 2** with same invoice no., fix discount → Rev 3, reprint keeps revision, Start New Invoice → INV-0002, duplicate invoice no. blocked, delete/empty state, tampered licence rejected on reload, no cost/profit leak on revised invoice.
 - **Screenshot / responsive audit:** 17 widths (320 → 1440) across base Pro bar, Pro upsell modal, saved list modal and Pro print modal — no page or modal horizontal overflow; revised A4 print preview reviewed.
 
@@ -205,10 +202,10 @@ Browser checks (Chrome DevTools Protocol harness, run locally and against the li
 
 ```bash
 npx wrangler deploy
-# -> https://textile-trade-profit-calculator.musman4it.workers.dev
+# -> https://profit-gst-calculator.musman4it.workers.dev
 ```
 
-Before/after deploying, confirm `tools/` is **not** publicly reachable (`.assetsignore` excludes `/tools`): `https://textile-trade-profit-calculator.musman4it.workers.dev/tools/pro-signing-key.json` and `/tools/keygen.mjs` must return 404. Also `/README.md`, `/test/calc.test.mjs` and `/wrangler.jsonc` must return 404.
+Before/after deploying, confirm `tools/` is **not** publicly reachable (`.assetsignore` excludes `/tools`): `https://profit-gst-calculator.musman4it.workers.dev/tools/pro-signing-key.json` and `/tools/keygen.mjs` must return 404. Also `/README.md`, `/test/calc.test.mjs` and `/wrangler.jsonc` must return 404.
 
 ## Assumptions & limits
 

@@ -21,7 +21,7 @@ The matching **public** key is embedded in `index.html` as `PRO_PUBLIC_KEY`. Buy
 
 ## Issue a code after receiving payment
 
-From the app folder (`textile-trade-profit-calculator`):
+From the app folder (`profit-gst-calculator`):
 
 ```bash
 node tools/keygen.mjs "Customer Name" "ORDER-ID"
@@ -40,7 +40,7 @@ The Pro screen displays **“Small one-time fee”** and the email **musman4it@g
 ## Security rules
 
 - Never deploy, upload, paste into chat/website, or commit `tools/pro-signing-key.json` or `tools/licenses.json`. Both are gitignored; verify with `git status` before every commit.
-- Upon deployment, verify `https://textile-trade-profit-calculator.musman4it.workers.dev/tools/pro-signing-key.json` and `/tools/keygen.mjs` return **404**.
+- Upon deployment, verify `https://profit-gst-calculator.musman4it.workers.dev/tools/pro-signing-key.json` and `/tools/keygen.mjs` return **404**.
 - If the private key is ever exposed, generate a new key pair (`gen-keys.mjs --force` only after backing up/retiring the old one), replace `PRO_PUBLIC_KEY` in `index.html`, and reissue codes to affected buyers. (All previous codes stop working.)
 - Offline activation has no server and no device binding: one code can technically be re-entered on more than one browser, and a technical user can alter the static page. This is an accepted trade-off for a zero-server, no-account tool. Sell on trust / one code per order.
 
